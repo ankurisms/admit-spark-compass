@@ -8,7 +8,7 @@ const navigation = [
   { label: "Free services", to: "/free-resources" },
   { label: "Pricing", to: "/pricing" },
   { label: "Results", to: "/testimonials" },
-  { label: "About Ankur", to: "/about" },
+  { label: "About Us", to: "/about" },
 ] as const;
 
 export function SiteHeader() {

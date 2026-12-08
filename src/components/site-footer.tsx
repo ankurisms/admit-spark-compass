@@ -35,7 +35,7 @@ export function SiteFooter() {
           <div>
             <p className="eyebrow mb-4 text-lime">NailAdmits</p>
             <div className="flex flex-col items-start gap-3 text-sm text-primary-foreground/75">
-              <Link to="/about" className="hover:text-lime">About Ankur</Link>
+              <Link to="/about" className="hover:text-lime">About Us</Link>
               <Link to="/contact" className="hover:text-lime">Prepare an enquiry</Link>
               <Link to="/tests/micro" className="hover:text-lime">Take the Micro test</Link>
             </div>

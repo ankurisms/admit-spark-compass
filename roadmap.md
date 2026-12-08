@@ -7,5 +7,8 @@
 - [x] Add the supplied Sayantani, Apurv, and Aman testimonials with their stated outcomes.
 - [x] Add “Book a Free Consultation” CTAs to pricing and adaptive-test result pages.
 - [x] Add focused rule tests and verify the main flows in the browser.
+- [x] Update bio, About Us navigation, landing-page wording, and Ankur's portrait.
+- [x] Simplify pricing into configurable application prep, interview prep, and custom support.
+- [x] Match Sayantani and Apurv testimonial typography to Aman's.
 - [ ] Point consultation CTAs to Ankur's public Calendly scheduling link (waiting for the URL; no Calendly API integration is needed for a booking button).
 - [ ] Connect the enquiry flow to Ankur's email (waiting for the address).

@@ -1,33 +1,118 @@
 import { useState } from "react";
-import { Calculator } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Check, FileCheck2, MessagesSquare, Puzzle } from "lucide-react";
 import { ConsultationLink } from "@/components/consultation-link";
 import { buttonClasses } from "@/components/brand";
-import { APPLICATION_PACKAGES, calculatePackageTotal, type SchoolCount } from "@/lib/pricing";
+import {
+  APPLICATION_PACKAGES,
+  DEFAULT_APPLICATION_SCHOOLS,
+  DEFAULT_INTERVIEW_SESSIONS,
+  INTERVIEW_SESSION_OPTIONS,
+  calculateInterviewTotal,
+  calculatePackageTotal,
+  type SchoolCount,
+} from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
+const applicationFeatures = [
+  "School shortlisting",
+  "Resume development",
+  "Detailed application strategy",
+  "Detailed application review",
+];
+
 export function PricingCalculator() {
-  const [schools, setSchools] = useState<SchoolCount>(3);
-  const [sessions, setSessions] = useState(0);
-  const total = calculatePackageTotal(schools, sessions);
+  const [schools, setSchools] = useState<SchoolCount>(DEFAULT_APPLICATION_SCHOOLS);
+  const [sessions, setSessions] = useState(DEFAULT_INTERVIEW_SESSIONS);
+  const applicationTotal = calculatePackageTotal(schools, 0);
+  const interviewTotal = calculateInterviewTotal(sessions);
 
   return (
-    <div className="rounded-3xl bg-primary p-6 text-primary-foreground sm:p-9">
-      <div className="flex items-center gap-3"><Calculator className="size-6 text-lime" /><h2 className="font-display text-4xl">Build your support plan</h2></div>
-      <p className="mt-3 text-sm text-primary-foreground/70">Combine application prep with any number of interview mocks. No hidden arithmetic.</p>
-      <div className="mt-8 grid gap-8 md:grid-cols-2">
-        <fieldset><legend className="eyebrow text-lime">Application schools</legend><div className="mt-3 flex gap-2">
-          {APPLICATION_PACKAGES.map((item) => <button key={item.schools} type="button" onClick={() => setSchools(item.schools)} className={cn("flex-1 rounded-xl border border-primary-foreground/20 px-3 py-3 text-sm font-bold", schools === item.schools && "border-lime bg-lime text-lime-foreground")}>{item.schools} {item.schools === 1 ? "school" : "schools"}</button>)}
-        </div></fieldset>
-        <label className="text-sm font-bold">Interview sessions
-          <select value={sessions} onChange={(e) => setSessions(Number(e.target.value))} className="mt-3 min-h-12 w-full rounded-xl border border-primary-foreground/20 bg-primary px-4 text-primary-foreground">
-            <option value="0">Application prep only</option>{[1, 2, 3, 4, 5].map((count) => <option key={count} value={count}>{count} {count === 1 ? "session" : "sessions"}</option>)}
+    <div className="grid items-stretch gap-5 lg:grid-cols-3">
+      <article className="flex flex-col rounded-3xl border border-coral bg-card p-7 shadow-editorial sm:p-8">
+        <FileCheck2 className="size-8 text-coral" />
+        <p className="eyebrow mt-6 text-coral">Application prep</p>
+        <h2 className="mt-3 font-display text-4xl">A sharper story for every school.</h2>
+        <div className="mt-6 flex items-end gap-2">
+          <span className="font-display text-7xl leading-none">${applicationTotal}</span>
+          <span className="pb-1 text-xs text-muted-foreground">one-time</span>
+        </div>
+        <fieldset className="mt-7">
+          <legend className="text-sm font-bold">Number of schools</legend>
+          <div className="mt-3 flex gap-2">
+            {APPLICATION_PACKAGES.map((item) => (
+              <button
+                key={item.schools}
+                type="button"
+                aria-pressed={schools === item.schools}
+                onClick={() => setSchools(item.schools)}
+                className={cn(
+                  "min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-bold transition",
+                  schools === item.schools ? "border-primary bg-lime text-lime-foreground" : "hover:border-coral",
+                )}
+              >
+                {item.schools}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">Choose 1, 3, or 5 schools.</p>
+        </fieldset>
+        <ul className="my-7 flex-1 space-y-3 border-t pt-6">
+          {applicationFeatures.map((feature) => (
+            <li key={feature} className="flex gap-3 text-sm leading-6">
+              <Check className="mt-1 size-4 shrink-0 text-success" />{feature}
+            </li>
+          ))}
+        </ul>
+        <ConsultationLink className="w-full" />
+      </article>
+
+      <article className="flex flex-col rounded-3xl border bg-card p-7 sm:p-8">
+        <MessagesSquare className="size-8 text-coral" />
+        <p className="eyebrow mt-6 text-coral">Interview prep</p>
+        <h2 className="mt-3 font-display text-4xl">Practice out loud. Improve with purpose.</h2>
+        <div className="mt-6 flex items-end gap-2">
+          <span className="font-display text-7xl leading-none">${interviewTotal}</span>
+          <span className="pb-1 text-xs text-muted-foreground">total</span>
+        </div>
+        <label className="mt-7 text-sm font-bold">
+          Mock sessions
+          <select
+            value={sessions}
+            onChange={(event) => setSessions(Number(event.target.value))}
+            className="mt-3 min-h-12 w-full rounded-xl border bg-background px-4 text-foreground"
+          >
+            {INTERVIEW_SESSION_OPTIONS.map((count) => (
+              <option key={count} value={count}>{count} {count === 1 ? "session" : "sessions"}</option>
+            ))}
           </select>
         </label>
-      </div>
-      <div className="mt-8 flex flex-col justify-between gap-5 border-t border-primary-foreground/20 pt-7 sm:flex-row sm:items-center">
-        <div><p className="text-sm text-primary-foreground/60">Estimated total</p><p className="font-display text-6xl text-lime">${total}</p></div>
-        <ConsultationLink className={buttonClasses.lime} />
-      </div>
+        <p className="mt-2 text-xs text-muted-foreground">$99 for the first mock; $79 for each additional session.</p>
+        <ul className="my-7 flex-1 space-y-3 border-t pt-6">
+          {["Realistic one-to-one mock interview", "Detailed feedback on content and delivery", "Focused priorities for your next session"].map((feature) => (
+            <li key={feature} className="flex gap-3 text-sm leading-6">
+              <Check className="mt-1 size-4 shrink-0 text-success" />{feature}
+            </li>
+          ))}
+        </ul>
+        <ConsultationLink className="w-full" />
+      </article>
+
+      <article className="flex flex-col rounded-3xl bg-primary p-7 text-primary-foreground sm:p-8">
+        <Puzzle className="size-8 text-lime" />
+        <p className="eyebrow mt-6 text-lime">Custom</p>
+        <h2 className="mt-3 font-display text-4xl">Support shaped around your journey.</h2>
+        <p className="mt-6 text-sm leading-7 text-primary-foreground/70">
+          Need a different combination of schools, sessions, or application support? Tell us what you are working toward and we will shape a plan with you.
+        </p>
+        <div className="my-7 flex-1 border-t border-primary-foreground/20 pt-6">
+          <p className="font-display text-4xl text-lime">Let’s discuss.</p>
+          <p className="mt-3 text-sm text-primary-foreground/60">Pricing depends on the support you need.</p>
+        </div>
+        <Link to="/contact" className={cn(buttonClasses.lime, "w-full")}>
+          Contact us <ArrowRight className="size-4" />
+        </Link>
+      </article>
     </div>
   );
 }

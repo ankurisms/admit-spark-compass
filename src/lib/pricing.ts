@@ -5,6 +5,9 @@ export const APPLICATION_PACKAGES = [
 ] as const;
 
 export const INTERVIEW_PRICING = { first: 99, additional: 79 } as const;
+export const INTERVIEW_SESSION_OPTIONS = [1, 2, 3, 4, 5] as const;
+export const DEFAULT_APPLICATION_SCHOOLS: SchoolCount = 3;
+export const DEFAULT_INTERVIEW_SESSIONS = 1;
 
 export type SchoolCount = (typeof APPLICATION_PACKAGES)[number]["schools"];
 
