@@ -1,0 +1,18 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Check, Mic2 } from "lucide-react";
+import { ConsultationLink } from "@/components/consultation-link";
+import { PageHero } from "@/components/page-hero";
+import { PricingCalculator } from "@/components/pricing-calculator";
+import { buttonClasses } from "@/components/brand";
+import { APPLICATION_PACKAGES, INTERVIEW_PRICING } from "@/lib/pricing";
+import { pageHead } from "@/lib/seo";
+
+export const Route = createFileRoute("/pricing")({ component: Pricing, head: () => pageHead("Admissions Consulting Pricing | NailAdmits", "Transparent NailAdmits pricing: application prep from $149 for one school and interview preparation at $99 for the first mock.") });
+
+function Pricing() {
+  return <main><PageHero eyebrow="Simple, transparent pricing" title={<>Choose the support.<br /><span className="italic text-coral">Keep the clarity.</span></>} description="Focused application and interview support without confusing tiers. Pick the number of schools and sessions that match your journey." />
+    <section className="container-site py-14 sm:py-20"><div className="mb-10"><p className="eyebrow text-coral">Application prep</p><h2 className="mt-3 font-display text-5xl">Your school list, your plan.</h2></div><div className="grid gap-5 lg:grid-cols-3">{APPLICATION_PACKAGES.map((item) => <article key={item.schools} className={`relative flex flex-col rounded-3xl border bg-card p-7 ${item.schools === 3 ? "border-coral shadow-editorial" : ""}`}>{item.schools === 3 && <span className="absolute right-5 top-0 -translate-y-1/2 rounded-full bg-coral px-3 py-1 text-xs font-extrabold">Most balanced</span>}<p className="eyebrow text-muted-foreground">{item.name}</p><h3 className="mt-3 font-display text-4xl">{item.schools} {item.schools === 1 ? "school" : "schools"}</h3><div className="mt-5 flex items-end gap-2"><span className="font-display text-7xl leading-none">${item.price}</span><span className="pb-1 text-xs text-muted-foreground">one-time</span></div><p className="mt-5 text-sm leading-6 text-muted-foreground">{item.description}</p><ul className="my-7 flex-1 space-y-3">{["School-specific application strategy", "Story and essay development", "Detailed application review", "Submission readiness check"].map((feature) => <li key={feature} className="flex gap-3 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-success" />{feature}</li>)}</ul><ConsultationLink className={item.schools === 3 ? buttonClasses.primary : buttonClasses.outline} /></article>)}</div>
+      <div className="mt-16 grid overflow-hidden rounded-3xl border bg-secondary/45 lg:grid-cols-[0.8fr_1.2fr]"><div className="p-7 sm:p-10"><Mic2 className="size-8 text-coral" /><p className="eyebrow mt-6 text-coral">Interview prep</p><h2 className="mt-3 font-display text-5xl">Practice out loud.<br />Improve with purpose.</h2><p className="mt-4 text-sm leading-6 text-muted-foreground">A realistic mock followed by clear, actionable feedback on content, structure, and delivery.</p></div><div className="grid gap-5 p-7 sm:grid-cols-2 sm:p-10"><div className="rounded-2xl bg-card p-6"><p className="text-sm font-bold">First mock + feedback</p><p className="mt-4 font-display text-6xl">${INTERVIEW_PRICING.first}</p><p className="mt-3 text-xs text-muted-foreground">Your complete starting session</p></div><div className="rounded-2xl bg-card p-6"><p className="text-sm font-bold">Every additional session</p><p className="mt-4 font-display text-6xl">${INTERVIEW_PRICING.additional}</p><p className="mt-3 text-xs text-muted-foreground">Keep refining with focused practice</p></div></div></div>
+      <div className="mt-16"><PricingCalculator /></div>
+    </section></main>;
+}

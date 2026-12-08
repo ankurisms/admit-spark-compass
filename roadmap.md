@@ -1,0 +1,11 @@
+# NailAdmits roadmap
+
+- [x] Build the original NailAdmits visual system, shared navigation, and footer.
+- [x] Add landing, free services, pricing, testimonials, consultant bio, and enquiry pages.
+- [x] Implement adaptive Micro and Mini GMAT tests with timers, scoring, and answer review.
+- [x] Implement the indicative profile evaluator and transparent pricing calculator.
+- [x] Add the supplied Sayantani, Apurv, and Aman testimonials with their stated outcomes.
+- [x] Add “Book a Free Consultation” CTAs to pricing and adaptive-test result pages.
+- [x] Add focused rule tests and verify the main flows in the browser.
+- [ ] Point consultation CTAs to Ankur's public Calendly scheduling link (waiting for the URL; no Calendly API integration is needed for a booking button).
+- [ ] Connect the enquiry flow to Ankur's email (waiting for the address).

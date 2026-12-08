@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## NailAdmits architecture
+
+- Keep shared marketing navigation and footer in `src/routes/__root.tsx`; each content page has its own file-based route and head metadata.
+- Keep diagnostic scoring, profile heuristics, and pricing calculations as pure functions in `src/lib/` with focused Vitest coverage; React components own only interaction state.
+- The free tools are browser-only and make no network requests; do not imply that enquiries or results are transmitted until a real delivery integration exists.

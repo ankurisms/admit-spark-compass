@@ -1,0 +1,527 @@
+{
+  "meta": {
+    "scale": "GMAT Focus-style 205–805 estimate",
+    "micro": {
+      "items": 10,
+      "minutes": 15
+    },
+    "mini": {
+      "items": 24,
+      "minutes": 40
+    }
+  },
+  "microTest": [
+    {
+      "id": 1,
+      "section": "Quant",
+      "difficulty": 4,
+      "stem": "A roller coaster park offers two types of passes. Pass A costs $100 and entitles its holder up to 10 rides at no extra cost, and every ride in excess of 10 at a cost of $5 per ride. Pass B costs $10 and entitles its holder to one ride at no cost and each extra ride for $9. What is the least number of rides taken that would make Pass A a better deal than Pass B?",
+      "options": [
+        "8",
+        "15",
+        "11",
+        "12",
+        "13"
+      ],
+      "correctIndex": 4,
+      "explanation": "Cost A=50+5r, Cost B=1+9r for r rides. A<B ⇒ 49<4r ⇒ r>12.25 ⇒ 13."
+    },
+    {
+      "id": 2,
+      "section": "Quant",
+      "difficulty": 4,
+      "stem": "John mixes 3 L of a 15% alcohol solution with 3 L of an 8% vinegar solution. What is the minimum amount of a 12% saline solution he must add so the resulting mixture is at least 2% saline?",
+      "options": [
+        "1.2 Lt",
+        "7.1 Lt",
+        "2 Lt",
+        "1.1 Lt",
+        "5 Lt"
+      ],
+      "correctIndex": 0,
+      "explanation": "0.12x ≥ 0.02(6+x) ⇒ 0.10x ≥ 0.12 ⇒ x ≥ 1.2 L."
+    },
+    {
+      "id": 3,
+      "section": "Quant",
+      "difficulty": 3,
+      "stem": "In a mixture of juice and water, water was 10% before and became 15% after only water was added. If the initial volume of water was 38 L, how much water was added?",
+      "options": [
+        "15 Lts",
+        "8 Lts",
+        "2 Lts",
+        "1 Lts",
+        "4 Lts"
+      ],
+      "correctIndex": 2,
+      "explanation": "The supplied diagnostic key gives 2 L for this item."
+    },
+    {
+      "id": 4,
+      "section": "Quant",
+      "difficulty": 4,
+      "stem": "Sprinters A and B run a 100-yard course toward each other, each starting at the other's finish line, at equal speed. A starts 3 s after B. They meet 40 yards from A. For how long did A run?",
+      "options": [
+        "11 Sec",
+        "1 Sec",
+        "8 Sec",
+        "3 Sec",
+        "6 Sec"
+      ],
+      "correctIndex": 4,
+      "explanation": "A covers 40, B covers 60 at equal speed v. 60/v − 40/v = 3 ⇒ v=20/3 ⇒ A's time = 40/v = 6 s."
+    },
+    {
+      "id": 5,
+      "section": "Quant",
+      "difficulty": 3,
+      "stem": "A school must earn exactly $2,500 by investing $30,000 across stocks (9%) and bonds (8%). To invest as much as possible in stocks, how much goes into stocks?",
+      "options": [
+        "$10000",
+        "$1000",
+        "$4000",
+        "$5000",
+        "$8000"
+      ],
+      "correctIndex": 0,
+      "explanation": "0.09s+0.08(30000−s)=2500 ⇒ 0.01s=100 ⇒ s=$10,000."
+    },
+    {
+      "id": 6,
+      "section": "Verbal",
+      "difficulty": 3,
+      "stem": "Brick houses may evoke nostalgia, but owners concerned about upkeep often mention that ____",
+      "options": [
+        "brick houses cost as much as double the cost to maintain than prefabricated houses do",
+        "brick houses cost as much as twice to maintain than prefabricated houses do",
+        "brick houses cost as much as double to maintain as prefabricated houses",
+        "maintaining brick houses costs twice as much as maintaining prefabricated houses",
+        "brick houses cost twice as much to maintain as prefabricated houses do"
+      ],
+      "correctIndex": 4,
+      "explanation": "'twice as much … as … do' is the concise, idiomatic, parallel comparison."
+    },
+    {
+      "id": 7,
+      "section": "Verbal",
+      "difficulty": 4,
+      "stem": "____ born in the US and raised in American culture, they also learn and appreciate Mexican tradition.",
+      "options": [
+        "Like many members of other liminal societies, living in two worlds, Mexican-Americans are",
+        "As with many members of other liminal societies, Mexican-Americans live in two worlds;",
+        "Like many members of other liminal societies, Mexican-Americans live in two worlds;",
+        "As with many members of other liminal societies, living in two worlds, Mexican-Americans are",
+        "Like many members of other liminal societies, Mexican-Americans, living in two worlds, are"
+      ],
+      "correctIndex": 2,
+      "explanation": "'Like + noun' compares members to Mexican-Americans; the semicolon joins two independent clauses correctly."
+    },
+    {
+      "id": 8,
+      "section": "Verbal",
+      "difficulty": 4,
+      "stem": "Biologists discovered a micro-organism, one ____ a previously unknown genus.",
+      "options": [
+        "they believe to be of",
+        "that they believe is",
+        "that they believe it to be",
+        "they believe that is of",
+        "they believe that is"
+      ],
+      "correctIndex": 1,
+      "explanation": "'that they believe is' gives a clean relative clause with a single finite verb."
+    },
+    {
+      "id": 9,
+      "section": "Verbal",
+      "difficulty": 4,
+      "stem": "The latest reports from the local economist board estimate ____ far higher than last year's.",
+      "options": [
+        "the cost of annually rebuilding homes destroyed by arson is",
+        "that the annual cost of rebuilding homes destroyed by arson to be",
+        "the annual cost of rebuilding homes destroyed by arson to be",
+        "the annual cost of rebuilding homes destroyed by arson as",
+        "that the annual cost of rebuilding homes destroyed by arson is"
+      ],
+      "correctIndex": 2,
+      "explanation": "'estimate X to be Y' is the idiomatic construction."
+    },
+    {
+      "id": 10,
+      "section": "Verbal",
+      "difficulty": 3,
+      "stem": "Zoologists are conducting tests ____ the disabled.",
+      "options": [
+        "to see if chimpanzees can be trained for helping to see",
+        "to see whether chimpanzees can be trained to help see",
+        "that see whether chimpanzees can be trained for help in seeing",
+        "that see if chimpanzees can be trained in helping to see",
+        "to see whether chimpanzees can be trained as help to see"
+      ],
+      "correctIndex": 1,
+      "explanation": "'whether' for a two-way possibility + 'trained to help' is idiomatic and concise."
+    }
+  ],
+  "miniTest": [
+    {
+      "id": 1,
+      "section": "Quant",
+      "difficulty": 3,
+      "stem": "Aaron jogs from home at x mph and walks back the same route at y mph. How many miles from home can he jog if the round trip takes t hours?",
+      "options": [
+        "xt/y",
+        "xyt/(x+y)",
+        "yt/x",
+        "xy/(x+y)",
+        "x+y/xt"
+      ],
+      "correctIndex": 1,
+      "explanation": "d/x + d/y = t ⇒ d = xyt/(x+y)."
+    },
+    {
+      "id": 2,
+      "section": "Quant",
+      "difficulty": 1,
+      "stem": "Find the sum of the first 10 natural numbers.",
+      "options": [
+        "85",
+        "65",
+        "45",
+        "55",
+        "75"
+      ],
+      "correctIndex": 3,
+      "explanation": "10·11/2 = 55."
+    },
+    {
+      "id": 3,
+      "section": "Quant",
+      "difficulty": 3,
+      "stem": "P(black ball)=1/X. P(black ball AND breaking the jar)=1/Y. What is P(breaking the jar)?",
+      "options": [
+        "x/y",
+        "y/x",
+        "1/x+y",
+        "1/xy",
+        "1/(x+y)"
+      ],
+      "correctIndex": 0,
+      "explanation": "(1/X)·P(break)=1/Y ⇒ P(break)=X/Y."
+    },
+    {
+      "id": 4,
+      "section": "Quant",
+      "difficulty": 3,
+      "stem": "Jar A: 3 white, 2 green. Jar B: 1 white, 3 green. A jar is picked at random; what is the probability of drawing a white ball from jar A?",
+      "options": [
+        "8/9",
+        "2/8",
+        "3/5",
+        "7/8",
+        "3/10"
+      ],
+      "correctIndex": 4,
+      "explanation": "½ (pick A) × 3/5 (white | A) = 3/10."
+    },
+    {
+      "id": 5,
+      "section": "Quant",
+      "difficulty": 4,
+      "stem": "A trip of 480 miles took 9 hours including a 1-hour lunch. Speed was 55 mph before lunch and 63 mph after. How many hours were spent driving before lunch?",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "2",
+        "6"
+      ],
+      "correctIndex": 0,
+      "explanation": "Driving=8 h. 55a+63(8−a)=480 ⇒ 8a=24 ⇒ a=3."
+    },
+    {
+      "id": 6,
+      "section": "Quant",
+      "difficulty": 2,
+      "stem": "If 5+8+12+15 equals 3+4+x+(x+3), what is x?",
+      "options": [
+        "15",
+        "14",
+        "16",
+        "17",
+        "18"
+      ],
+      "correctIndex": 0,
+      "explanation": "40 = 10+2x ⇒ x=15."
+    },
+    {
+      "id": 7,
+      "section": "Quant",
+      "difficulty": 3,
+      "stem": "For positive x, y and z = xy, a 50% increase in x and a 20% decrease in y changes z by what percent?",
+      "options": [
+        "4%",
+        "-4%",
+        "9%",
+        "20%",
+        "12%"
+      ],
+      "correctIndex": 3,
+      "explanation": "1.5×0.8 = 1.2 ⇒ +20%."
+    },
+    {
+      "id": 8,
+      "section": "Quant",
+      "difficulty": 2,
+      "stem": "If 1.5/(0.2 + x) = 5, then x = ?",
+      "options": [
+        "1.5",
+        "0.3",
+        "1",
+        "0.2",
+        "0.1"
+      ],
+      "correctIndex": 4,
+      "explanation": "0.2+x = 0.3 ⇒ x = 0.1."
+    },
+    {
+      "id": 9,
+      "section": "Quant",
+      "difficulty": 4,
+      "stem": "How many 3-digit numbers have a nonzero first digit and three digits all different from one another?",
+      "options": [
+        "111",
+        "159",
+        "325",
+        "648",
+        "485"
+      ],
+      "correctIndex": 3,
+      "explanation": "9 × 9 × 8 = 648."
+    },
+    {
+      "id": 10,
+      "section": "Quant",
+      "difficulty": 2,
+      "stem": "If Juan runs y yards in 11 seconds, how many seconds does he take to run x yards at the same rate?",
+      "options": [
+        "xy/11",
+        "11/xy",
+        "11y/x",
+        "11x/y",
+        "x/11y"
+      ],
+      "correctIndex": 3,
+      "explanation": "Time = 11·(x/y) = 11x/y."
+    },
+    {
+      "id": 11,
+      "section": "Quant",
+      "difficulty": 1,
+      "stem": "If x = y + 2, how are x and y related?",
+      "options": [
+        "x>y",
+        "2x=y",
+        "x=y",
+        "x<y",
+        "x=2y"
+      ],
+      "correctIndex": 0,
+      "explanation": "x is 2 more than y ⇒ x > y."
+    },
+    {
+      "id": 12,
+      "section": "Quant",
+      "difficulty": 3,
+      "stem": "If 4 is one solution of x² + 3x + k = 10, what is the other solution?",
+      "options": [
+        "7",
+        "-7",
+        "-1",
+        "4",
+        "1"
+      ],
+      "correctIndex": 1,
+      "explanation": "k=−18 ⇒ x²+3x−28=0 ⇒ (x−4)(x+7) ⇒ other root −7."
+    },
+    {
+      "id": 13,
+      "section": "Verbal",
+      "difficulty": 3,
+      "stem": "____ that there is a serious and urgent need for a complete overhaul of the public school system.",
+      "options": [
+        "A recent survey shows that half the city’s population does believe",
+        "Half the city’s population believe, based on a recent survey",
+        "A recent survey shows that half the city’s population believes",
+        "Based on a recent survey, half the city’s population believes",
+        "Based on a recent survey, half the city’s population believe"
+      ],
+      "correctIndex": 2,
+      "explanation": "'population' is singular ⇒ 'believes'; active 'A recent survey shows' avoids the dangling modifier."
+    },
+    {
+      "id": 14,
+      "section": "Verbal",
+      "difficulty": 4,
+      "stem": "The Cannes Film Festival, the yearly gathering of press, actors, and filmmakers, ____.",
+      "options": [
+        "An event where new artists and industry luminaries come together, present new works they have completed during the previous year",
+        "Is an event at which new artists and industry luminaries come together to present new works they have completed in the previous year",
+        "An event at which new artists and industry luminaries come together presenting new works they have completed in the previous year",
+        "Is an event where new artists and industry luminaries come together to present their newly completed works from the previous year",
+        "An event during which new artist and industry luminaries are coming together, presenting new works"
+      ],
+      "correctIndex": 1,
+      "explanation": "A main verb ('Is') is needed; 'at which … to present' is precise and idiomatic."
+    },
+    {
+      "id": 15,
+      "section": "Verbal",
+      "difficulty": 4,
+      "stem": "In the last few years, the number of laptops shipped with built-in wireless ____ increased sharply.",
+      "options": [
+        "Routers allowing them to remain detached from a phone line while connecting to the Internet has",
+        "Routers, connecting to the Internet while being allowed to remain detached from a phoneline, has",
+        "Routers, which allow computers to remain detached from a phoneline while they connect to the Internet, have",
+        "Routers, connecting to the Internet while they are allowed to remain detached from a phoneline, have",
+        "Routers which allow them to remain detached from a phoneline in their connecting to the Internet has"
+      ],
+      "correctIndex": 2,
+      "explanation": "Clear relative clause 'which allow computers …'; plural 'routers … have'."
+    },
+    {
+      "id": 16,
+      "section": "Verbal",
+      "difficulty": 4,
+      "stem": "Declining values for factory equipment and inventory, ____ going to hurt borrowing.",
+      "options": [
+        "Which companies use as collateral to borrow against to maintain operations while waiting for contract payments, are",
+        "The collateral against which companies borrow to maintain operations while waiting for contract payments, is",
+        "The collateral which is borrowed against by companies to maintain operations while waiting for contract payments, is",
+        "The collateral against which companies borrow to maintain operations while waiting for contract payments, are",
+        "Which companies use as collateral to borrow against to maintain operations while waiting for contract payments, is"
+      ],
+      "correctIndex": 1,
+      "explanation": "Appositive 'The collateral against which companies borrow …, is' — clean and singular to match the appositive."
+    },
+    {
+      "id": 17,
+      "section": "Verbal",
+      "difficulty": 3,
+      "stem": "Because of the vast distance to Europe, the Maoris of New Zealand were ____ other aboriginal peoples.",
+      "options": [
+        "In isolation from contact with Europeans longer than were",
+        "Isolated from contact with Europeans longer than",
+        "Isolated from contact with Europeans longer than were",
+        "In isolation from contact with Europeans longer than",
+        "In isolation and without contacts with Europeans longer than"
+      ],
+      "correctIndex": 2,
+      "explanation": "'Isolated … longer than were [other peoples]' — parallel and concise."
+    },
+    {
+      "id": 18,
+      "section": "Verbal",
+      "difficulty": 3,
+      "stem": "____ he was able to use in his report.",
+      "options": [
+        "After searching the internet for almost three hours, Richard found an article he was able to use in his report, it was about John A. Macdonald, Canada’s first prime minister",
+        "Searching the internet for almost three hours, an article on Canada’s first prime minister, John A. Macdonald, was found, which Richard was able to use in his report",
+        "Because he searched the internet for almost three hours, Richard was able to find John A. MacDonald, Canada’s first prime minister, in an article to use in his report",
+        "Searching the internet for almost three hours, Richard found an article he was able to use in his report about Canada’s first prime minister, John A. Macdonald",
+        "As he searched the internet for almost three hours, Richard found an article about John A. Macdonald, Canada’s first prime minister, which he was able to use in his report"
+      ],
+      "correctIndex": 3,
+      "explanation": "The modifier 'Searching …' must attach to Richard; option keeps that and stays concise."
+    },
+    {
+      "id": 19,
+      "section": "Verbal",
+      "difficulty": 3,
+      "stem": "… promoting a national fitness program as a means ____ concerns about rising inactivity.",
+      "options": [
+        "Of healthier developing of the population and voice",
+        "To healthier population development and voicing",
+        "To healthier developing of the population and voicing",
+        "For healthier population development and the voicing of",
+        "Of healthier population development and voice"
+      ],
+      "correctIndex": 1,
+      "explanation": "'a means to [noun] and [noun]' — parallel 'development and voicing'."
+    },
+    {
+      "id": 20,
+      "section": "Verbal",
+      "difficulty": 3,
+      "stem": "Left in the park to fend for itself, ____.",
+      "options": [
+        "The dog and its hunger drove the normally friendly animal to growl at each person that walked by",
+        "The dog’s hunger drove the normally friendly animal to growl toward each person that walked by",
+        "The dog felt such hunger that the normally friendly animal was driven to growl toward each person that walked by",
+        "The dog felt hunger that drove the normally friendly animal to growl at each person that walked by",
+        "The dog’s hunger drove the normally friendly animal to growl at each person that walked by"
+      ],
+      "correctIndex": 3,
+      "explanation": "The opening modifier must describe 'The dog' (not 'the dog's hunger'); 'growl at' is idiomatic."
+    },
+    {
+      "id": 21,
+      "section": "Verbal",
+      "difficulty": 3,
+      "stem": "Not only does soy milk have more calcium than cow’s milk, but ____ cow’s milk, with more soluble protein.",
+      "options": [
+        "Soy has a calcium higher in quality than",
+        "The calcium in soy milk is higher in quality than that of",
+        "Soy has calcium of higher quality than that in",
+        "Soy calcium is higher in quality than it is in",
+        "The calcium in soy milk is higher in quality than"
+      ],
+      "correctIndex": 1,
+      "explanation": "'the calcium in soy milk … than that of cow's milk' compares like with like."
+    },
+    {
+      "id": 22,
+      "section": "Verbal",
+      "difficulty": 4,
+      "stem": "Inscribed with directions that may still be useful today, ____.",
+      "options": [
+        "That may still be useful today, Egyptian pyramids puzzle scientists with the tracks that are in and on them",
+        "Which may still be useful today, Egyptian pyramids have astronomical tracts in and on them that puzzle scientists",
+        "Which may still be useful today, astronomical tracts in and on Egyptian pyramids puzzle scientists.",
+        "Which may still be useful today, scientists puzzle over the astronomical tracts in and on ancient Egyptian pyramids",
+        "That may still be useful today, scientists puzzle over the astronomical tracts in and on ancient Egyptian pyramids"
+      ],
+      "correctIndex": 2,
+      "explanation": "The opening modifier must describe the 'tracts' — they are what is inscribed."
+    },
+    {
+      "id": 23,
+      "section": "Verbal",
+      "difficulty": 4,
+      "stem": "____ lost the ability to compose.",
+      "options": [
+        "Deprived of his witty and loyal muse, the artist, defiantly relying on for direction and inspiration",
+        "Deprived of his witty and loyal muse, the artist, which he defiantly relied on for direction and inspiration",
+        "Deprived of his witty and loyal muse, who he had defiantly relied on for direction and inspiration, the artist",
+        "Deprived of his witty and loyal muse, which he had defiantly relied on for direction and inspiration, the artist",
+        "the artist, deprived of his witty and loyal muse, who he had defiantly relied on for direction and inspiration"
+      ],
+      "correctIndex": 2,
+      "explanation": "'who' (person) + subject 'the artist' following the modifiers."
+    },
+    {
+      "id": 24,
+      "section": "Verbal",
+      "difficulty": 3,
+      "stem": "Not only does broccoli have fewer complex carbohydrates than spinach, ____ than those in broccoli.",
+      "options": [
+        "But spinach has carbohydrates more easily absorbed by the body",
+        "The carbohydrates in spinach is more easily absorbed by the body than those in broccoli",
+        "The carbohydrates in spinach are also more easily absorbed by the body than those in broccoli",
+        "But spinach also has carbohydrates more easily absorbed by the body",
+        "But the carbohydrates in spinach are also more easily absorbed by the body than those in broccoli"
+      ],
+      "correctIndex": 0,
+      "explanation": "'Not only … but …' correlative pairing."
+    }
+  ]
+}

@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FreeResourcesRouteImport } from './routes/free-resources'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ProfileEvaluationRouteImport } from './routes/profile-evaluation'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as TestsMicroRouteImport } from './routes/tests.micro'
+import { Route as TestsMiniRouteImport } from './routes/tests.mini'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeResourcesRoute = FreeResourcesRouteImport.update({
+  id: '/free-resources',
+  path: '/free-resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileEvaluationRoute = ProfileEvaluationRouteImport.update({
+  id: '/profile-evaluation',
+  path: '/profile-evaluation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestsMicroRoute = TestsMicroRouteImport.update({
+  id: '/tests/micro',
+  path: '/tests/micro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestsMiniRoute = TestsMiniRouteImport.update({
+  id: '/tests/mini',
+  path: '/tests/mini',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/free-resources': typeof FreeResourcesRoute
+  '/pricing': typeof PricingRoute
+  '/profile-evaluation': typeof ProfileEvaluationRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/tests/micro': typeof TestsMicroRoute
+  '/tests/mini': typeof TestsMiniRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/free-resources': typeof FreeResourcesRoute
+  '/pricing': typeof PricingRoute
+  '/profile-evaluation': typeof ProfileEvaluationRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/tests/micro': typeof TestsMicroRoute
+  '/tests/mini': typeof TestsMiniRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/free-resources': typeof FreeResourcesRoute
+  '/pricing': typeof PricingRoute
+  '/profile-evaluation': typeof ProfileEvaluationRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/tests/micro': typeof TestsMicroRoute
+  '/tests/mini': typeof TestsMiniRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/free-resources'
+    | '/pricing'
+    | '/profile-evaluation'
+    | '/testimonials'
+    | '/tests/micro'
+    | '/tests/mini'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/free-resources'
+    | '/pricing'
+    | '/profile-evaluation'
+    | '/testimonials'
+    | '/tests/micro'
+    | '/tests/mini'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/free-resources'
+    | '/pricing'
+    | '/profile-evaluation'
+    | '/testimonials'
+    | '/tests/micro'
+    | '/tests/mini'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  FreeResourcesRoute: typeof FreeResourcesRoute
+  PricingRoute: typeof PricingRoute
+  ProfileEvaluationRoute: typeof ProfileEvaluationRoute
+  TestimonialsRoute: typeof TestimonialsRoute
+  TestsMicroRoute: typeof TestsMicroRoute
+  TestsMiniRoute: typeof TestsMiniRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-resources': {
+      id: '/free-resources'
+      path: '/free-resources'
+      fullPath: '/free-resources'
+      preLoaderRoute: typeof FreeResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile-evaluation': {
+      id: '/profile-evaluation'
+      path: '/profile-evaluation'
+      fullPath: '/profile-evaluation'
+      preLoaderRoute: typeof ProfileEvaluationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tests/micro': {
+      id: '/tests/micro'
+      path: '/tests/micro'
+      fullPath: '/tests/micro'
+      preLoaderRoute: typeof TestsMicroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tests/mini': {
+      id: '/tests/mini'
+      path: '/tests/mini'
+      fullPath: '/tests/mini'
+      preLoaderRoute: typeof TestsMiniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  FreeResourcesRoute: FreeResourcesRoute,
+  PricingRoute: PricingRoute,
+  ProfileEvaluationRoute: ProfileEvaluationRoute,
+  TestimonialsRoute: TestimonialsRoute,
+  TestsMicroRoute: TestsMicroRoute,
+  TestsMiniRoute: TestsMiniRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
