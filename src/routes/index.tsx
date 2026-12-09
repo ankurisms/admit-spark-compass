@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Clock3, FileCheck2, MessagesSquare, PenLine, Target } from "lucide-react";
 import { buttonClasses } from "@/components/brand";
 import { pageHead } from "@/lib/seo";
-import ankurPortrait from "@/assets/ankur-bhatia.jpg.asset.json";
 import lbsLogo from "@/assets/school-lbs.png.asset.json";
 import lseLogo from "@/assets/school-lse-red.png.asset.json";
 import esadeLogo from "@/assets/school-esade.png.asset.json";
@@ -58,6 +57,5 @@ function Index() {
       {[{ type: "15 minutes · 10 questions", title: "GMAT Micro", copy: "A fast adaptive pulse-check across Quant and Verbal.", to: "/tests/micro" as const, icon: Clock3 }, { type: "40 minutes · 24 questions", title: "GMAT Mini", copy: "A fuller adaptive diagnostic with detailed answer review.", to: "/tests/mini" as const, icon: FileCheck2 }, { type: "2 minutes · instant result", title: "Profile evaluation", copy: "Understand your readiness, gaps, and practical next steps.", to: "/profile-evaluation" as const, icon: Target }].map((item) => <Link key={item.title} to={item.to} className="group rounded-2xl border bg-card p-6 transition hover:-translate-y-1 hover:border-coral"><item.icon className="size-7 text-coral" /><p className="eyebrow mt-7 text-muted-foreground">{item.type}</p><h3 className="mt-2 font-display text-4xl">{item.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{item.copy}</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-bold">Start free <ArrowRight className="size-4 transition group-hover:translate-x-1" /></span></Link>)}
     </div></div></section>
 
-    <section className="container-site py-16 sm:py-24"><div className="grid overflow-hidden rounded-3xl bg-primary text-primary-foreground lg:grid-cols-2"><div className="p-8 sm:p-12"><p className="eyebrow text-lime">Meet your consultant</p><h2 className="mt-4 font-display text-5xl sm:text-6xl">Ankur Bhatia</h2><p className="mt-5 leading-7 text-primary-foreground/70">HHL full-time MBA, ESMT Berlin admit, and an interview call from RSM Rotterdam. Ankur brings first-hand application experience and a candid, detail-oriented review style.</p><Link to="/about" className={`${buttonClasses.lime} mt-7`}>About Us <ArrowRight className="size-4" /></Link></div><div className="paper-grid relative min-h-80 overflow-hidden bg-lime p-6 sm:p-10"><img src={ankurPortrait.url} alt="Ankur Bhatia, founder of NailAdmits" className="h-full max-h-[30rem] w-full rotate-2 rounded-2xl border-2 border-primary object-cover object-[center_28%] shadow-editorial" /><span className="absolute bottom-8 right-8 -rotate-3 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground">Applicant → Consultant</span></div></div></section>
   </main>;
 }
