@@ -3,10 +3,25 @@ import { ArrowRight, ArrowUpRight, Check, Clock3, FileCheck2, MessagesSquare, Pe
 import { buttonClasses } from "@/components/brand";
 import { pageHead } from "@/lib/seo";
 import ankurPortrait from "@/assets/ankur-bhatia.jpg.asset.json";
+import lbsLogo from "@/assets/school-lbs.png.asset.json";
+import lseLogo from "@/assets/school-lse.png.asset.json";
+import esadeLogo from "@/assets/school-esade.png.asset.json";
+import giesLogo from "@/assets/school-gies.png.asset.json";
+import hhlLogo from "@/assets/school-hhl.png.asset.json";
+import purdueLogo from "@/assets/school-purdue.png.asset.json";
+import ubcLogo from "@/assets/school-ubc.png.asset.json";
 
 export const Route = createFileRoute("/")({ component: Index, head: () => pageHead("NailAdmits | Nail the story. Win the admit.", "Global MBA, MiM, and MiF admissions consulting with Ankur Bhatia. Application prep, interview coaching, free GMAT tests, and profile evaluation.") });
 
-const schools = ["LBS", "LSE", "Esade", "UBC Sauder", "Purdue", "Gies UIUC", "HHL"];
+const schools = [
+  { name: "London Business School", logo: lbsLogo },
+  { name: "London School of Economics", logo: lseLogo },
+  { name: "Esade", logo: esadeLogo },
+  { name: "Gies College of Business, University of Illinois", logo: giesLogo },
+  { name: "HHL Leipzig Graduate School of Management", logo: hhlLogo },
+  { name: "Purdue University", logo: purdueLogo },
+  { name: "UBC Sauder School of Business", logo: ubcLogo },
+];
 
 function Index() {
   return <main>
@@ -33,7 +48,7 @@ function Index() {
       </div>
     </section>
 
-    <section className="bg-primary py-7 text-primary-foreground"><div className="container-site"><p className="eyebrow text-center text-primary-foreground/55">Candidates we have helped secure admits from</p><div className="mt-5 flex flex-wrap justify-center gap-x-7 gap-y-3">{schools.map((school) => <span key={school} className="font-display text-2xl sm:text-3xl">{school}</span>)}</div></div></section>
+    <section className="bg-primary py-7 text-primary-foreground"><div className="container-site"><p className="eyebrow text-center text-primary-foreground/55">Candidates we have helped secure admits from</p><div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">{schools.map((school, index) => <div key={school.name} className={`grid h-16 place-items-center rounded-xl bg-card px-4 sm:h-20 ${index === schools.length - 1 ? "col-span-2 sm:col-span-1" : ""}`}><img src={school.logo.url} alt={school.name} className="max-h-10 max-w-full object-contain sm:max-h-14" /></div>)}</div></div></section>
 
     <section className="container-site py-16 sm:py-24"><div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr]"><div><p className="eyebrow text-coral">How NailAdmits helps</p><h2 className="mt-4 font-display text-5xl leading-none sm:text-6xl">Less guesswork.<br />More conviction.</h2><p className="mt-5 max-w-md leading-7 text-muted-foreground">No generic school lists or polished-to-death AI essays. Get a clear strategy and honest, detailed personal feedback from first brainstorm to final interview.</p></div><div className="grid gap-4 sm:grid-cols-3">
       {[{ icon: Target, title: "Position", copy: "Choose schools for fit and build a narrative only you could own.", number: "01" }, { icon: PenLine, title: "Prepare", copy: "Shape essays and application details into one coherent argument.", number: "02" }, { icon: MessagesSquare, title: "Perform", copy: "Practice thoughtful interview answers and act on direct feedback.", number: "03" }].map((item) => <article key={item.title} className="flex min-h-72 flex-col rounded-2xl border bg-card p-6"><div className="flex items-center justify-between"><item.icon className="size-6 text-coral" /><span className="font-display text-2xl text-muted-foreground/50">{item.number}</span></div><div className="mt-auto"><h3 className="font-display text-4xl">{item.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{item.copy}</p></div></article>)}

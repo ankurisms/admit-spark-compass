@@ -10,5 +10,6 @@
 - [x] Update bio, About Us navigation, landing-page wording, and Ankur's portrait.
 - [x] Simplify pricing into configurable application prep, interview prep, and custom support.
 - [x] Match Sayantani and Apurv testimonial typography to Aman's.
+- [x] Replace the homepage school-name strip with the supplied official school logos.
 - [ ] Point consultation CTAs to Ankur's public Calendly scheduling link (waiting for the URL; no Calendly API integration is needed for a booking button).
 - [ ] Connect the enquiry flow to Ankur's email (waiting for the address).
