@@ -17,10 +17,10 @@ const schools = [
   { name: "London Business School", logo: lbsLogo },
   { name: "London School of Economics", logo: lseLogo },
   { name: "Esade", logo: esadeLogo },
-  { name: "Gies College of Business, University of Illinois", logo: giesLogo },
-  { name: "HHL Leipzig Graduate School of Management", logo: hhlLogo },
-  { name: "Purdue University", logo: purdueLogo },
   { name: "UBC Sauder School of Business", logo: ubcLogo },
+  { name: "Gies College of Business, University of Illinois", logo: giesLogo },
+  { name: "Purdue University", logo: purdueLogo },
+  { name: "HHL Leipzig Graduate School of Management", logo: hhlLogo },
 ];
 
 function Index() {
