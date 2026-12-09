@@ -4,7 +4,7 @@ import { buttonClasses } from "@/components/brand";
 import { pageHead } from "@/lib/seo";
 import ankurPortrait from "@/assets/ankur-bhatia.jpg.asset.json";
 import lbsLogo from "@/assets/school-lbs.png.asset.json";
-import lseLogo from "@/assets/school-lse.png.asset.json";
+import lseLogo from "@/assets/school-lse-red.png.asset.json";
 import esadeLogo from "@/assets/school-esade.png.asset.json";
 import giesLogo from "@/assets/school-gies.png.asset.json";
 import hhlLogo from "@/assets/school-hhl.png.asset.json";
