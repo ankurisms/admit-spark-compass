@@ -13,3 +13,5 @@
 - [x] Replace the homepage school-name strip with the supplied official school logos.
 - [ ] Point consultation CTAs to Ankur's public Calendly scheduling link (waiting for the URL; no Calendly API integration is needed for a booking button).
 - [ ] Connect the enquiry flow to Ankur's email (waiting for the address).
+
+- [x] Update the profile evaluator to the supplied v2 algorithm, five-step inputs, and result recommendations; verify rule tests and browser flows.

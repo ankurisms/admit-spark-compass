@@ -34,3 +34,6 @@ use the editor.
 - Keep shared marketing navigation and footer in `src/routes/__root.tsx`; each content page has its own file-based route and head metadata.
 - Keep diagnostic scoring, profile heuristics, and pricing calculations as pure functions in `src/lib/` with focused Vitest coverage; React components own only interaction state.
 - The free tools are browser-only and make no network requests; do not imply that enquiries or results are transmitted until a real delivery integration exists.
+
+- Keep profile benchmark placeholders and test concordance in dedicated browser-safe modules; reuse the pricing library for recommendations to prevent price drift.
+- GRE scoring requires an explicitly supplied GMAC Focus-equivalent score until verified comparison data is available; never invent a conversion.

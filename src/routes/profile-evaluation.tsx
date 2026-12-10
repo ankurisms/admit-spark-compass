@@ -3,8 +3,32 @@ import { PageHero } from "@/components/page-hero";
 import { ProfileEvaluator } from "@/components/profile-evaluator";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/profile-evaluation")({ component: ProfileEvaluation, head: () => pageHead("Free Profile Evaluation | NailAdmits", "Get a private, instant evaluation of your MBA, MiM, or MiF profile with practical next steps and a suggested NailAdmits support plan.") });
+export const Route = createFileRoute("/profile-evaluation")({
+  component: ProfileEvaluation,
+  head: () =>
+    pageHead(
+      "Free Profile Evaluation | NailAdmits",
+      "Get a private MBA or MiM profile-fit evaluation with target-tier benchmarks, four pillar indicators, practical next steps, and tailored support.",
+    ),
+});
 
 function ProfileEvaluation() {
-  return <main><PageHero eyebrow="Free profile evaluation" title={<>Your profile is more<br />than <span className="italic text-coral">a set of numbers.</span></>} description="Use five core inputs to find a useful starting point. Then bring the human context—your choices, motivations, and ambitions—into the conversation." /><section className="container-site py-14 sm:py-20"><ProfileEvaluator /></section></main>;
+  return (
+    <main>
+      <PageHero
+        eyebrow="Free profile evaluation"
+        title={
+          <>
+            Your profile is more
+            <br />
+            than <span className="italic text-coral">a set of numbers.</span>
+          </>
+        }
+        description="Explore your academics, experience, leadership, and story against your target school tier. Get an indicative profile-fit range and practical next steps."
+      />
+      <section className="container-site py-14 sm:py-20">
+        <ProfileEvaluator />
+      </section>
+    </main>
+  );
 }
