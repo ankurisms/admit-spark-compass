@@ -1,5 +1,5 @@
 export const APPLICATION_PACKAGES = [
-  { schools: 1, price: 149, name: "The Focus", description: "One school. One sharp, cohesive application." },
+  { schools: 1, price: 199, name: "The Focus", description: "One school. One sharp, cohesive application." },
   { schools: 3, price: 349, name: "The Shortlist", description: "A balanced three-school strategy with a consistent story." },
   { schools: 5, price: 549, name: "The Ambition", description: "Five tailored applications built around one clear narrative." },
 ] as const;

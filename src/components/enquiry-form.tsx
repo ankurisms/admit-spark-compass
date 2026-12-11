@@ -85,7 +85,7 @@ export function EnquiryForm() {
                 onChange={(e) => setForm({ ...form, service: e.target.value })}
               >
                 <option>Free consultation</option>
-                <option>Application prep — 1 school ($149)</option>
+                <option>Application prep — 1 school ($199)</option>
                 <option>Application prep — 3 schools ($349)</option>
                 <option>Application prep — 5 schools ($549)</option>
                 <option>Interview prep — first mock ($99)</option>

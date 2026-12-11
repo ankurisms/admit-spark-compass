@@ -162,7 +162,7 @@ describe("v2 profile evaluator", () => {
     );
   });
   it.each([
-    [1, 1, 149],
+    [1, 1, 199],
     [2, 3, 349],
     [3, 3, 349],
     [4, 5, 549],
@@ -192,7 +192,7 @@ describe("v2 profile evaluator", () => {
   it("nudges a stretch shortlist without altering its selected package", () => {
     const r = recommend({ ...base, tier: "M7", schoolsCount: 1 });
     expect(r.schoolsNudge).not.toBeNull();
-    expect(r.applicationPrep).toEqual({ schools: 1, price: 149 });
+    expect(r.applicationPrep).toEqual({ schools: 1, price: 199 });
   });
   it("routes significant structural gaps but not story-only gaps to Custom", () => {
     const weak = {

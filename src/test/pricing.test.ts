@@ -12,8 +12,8 @@ describe("NailAdmits pricing", () => {
     expect(calculateInterviewTotal(5)).toBe(415);
   });
 
-  it("charges exactly $149, $349, and $549 for 1, 3, and 5 schools", () => {
-    expect(APPLICATION_PACKAGES.map((item) => [item.schools, item.price])).toEqual([[1, 149], [3, 349], [5, 549]]);
+  it("charges exactly $199, $349, and $549 for 1, 3, and 5 schools", () => {
+    expect(APPLICATION_PACKAGES.map((item) => [item.schools, item.price])).toEqual([[1, 199], [3, 349], [5, 549]]);
   });
 
   it("charges $99 for the first mock and $79 for every additional session", () => {
@@ -27,6 +27,6 @@ describe("NailAdmits pricing", () => {
   });
 
   it("does not charge for interview sessions when application prep only is selected", () => {
-    expect(calculatePackageTotal(1, 0)).toBe(149);
+    expect(calculatePackageTotal(1, 0)).toBe(199);
   });
 });
