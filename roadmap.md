@@ -15,3 +15,5 @@
 - [ ] Connect the enquiry flow to Ankur's email (waiting for the address).
 
 - [x] Update the profile evaluator to the supplied v2 algorithm, five-step inputs, and result recommendations; verify rule tests and browser flows.
+
+- [x] Update evaluator calculations and form to the dropdown reference, preserving original GMAT scores and conversion ranges; verify tests and complete flows.

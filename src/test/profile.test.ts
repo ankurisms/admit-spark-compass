@@ -250,6 +250,43 @@ describe("v2 profile evaluator", () => {
 });
 
 describe("profile input validation", () => {
+  it("validates Earlier Edition directly through the selected test type", () => {
+    expect(validateTestScore("GMAT_EARLIER", " 720 ")).toEqual({ ok: true, value: 720 });
+    expect(validateTestScore("GMAT_EARLIER", "200").ok).toBe(true);
+    expect(validateTestScore("GMAT_EARLIER", "800").ok).toBe(true);
+    expect(validateTestScore("GMAT_EARLIER", "675")).toMatchObject({
+      ok: false,
+      code: "BAD_INCREMENT",
+    });
+    expect(validateTestScore("GMAT_EARLIER", "810")).toMatchObject({
+      ok: false,
+      code: "OUT_OF_RANGE",
+    });
+    expect(validateTestScore("GMAT_EARLIER", "7200")).toMatchObject({
+      ok: false,
+      code: "BAD_LENGTH",
+    });
+  });
+  it("retains the selected edition, original 720 score and linked 665–675 range", () => {
+    const conversion = validateAndConvertEarlierEditionScore("720");
+    expect(conversion.ok).toBe(true);
+    if (!conversion.ok) throw new Error("Expected a valid conversion");
+    expect(conversion.value.testInput).toEqual({
+      type: "GMAT_EARLIER",
+      legacyScore: 720,
+      focusEquiv: 675,
+      focusRange: { min: 665, max: 675 },
+    });
+  });
+  it("scores a converted earlier-edition input identically to Focus 675", () => {
+    const conversion = validateAndConvertEarlierEditionScore("720");
+    if (!conversion.ok) throw new Error("Expected a valid conversion");
+    const earlier = { ...base, test: conversion.value.testInput };
+    const focus = { ...base, test: { type: "GMAT_FOCUS" as const, focusEquiv: 675 } };
+    expect(pillars(earlier)).toEqual(pillars(focus));
+    expect(recommend(earlier)).toEqual(recommend(focus));
+    expect(earlier.test.legacyScore).toBe(720);
+  });
   it.each([
     ["", "EMPTY"],
     ["67", "TOO_SHORT"],

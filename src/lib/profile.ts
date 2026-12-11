@@ -8,13 +8,18 @@ export {
 export type Degree = "MBA" | "MiM";
 export type Tier = "M7" | "T15" | "T25" | "T50" | "Regional";
 export type GpaScale = "US4" | "UK_CLASS" | "DE" | "FR20" | "IN_CGPA10" | "PCT" | "OTHER";
-export type TestType = "GMAT_FOCUS" | "GRE" | "NONE"; // earlier-edition scores are converted first (see earlierToFocus)
+export type TestType = "GMAT_FOCUS" | "GMAT_EARLIER" | "GRE" | "NONE";
 
 export interface Inputs {
   degree: Degree;
   tier: Tier;
   schoolsCount: number; // 1..n (n > 5 -> Custom)
-  test: { type: TestType; focusEquiv?: number }; // already converted via GMAC concordance
+  test: {
+    type: TestType;
+    focusEquiv?: number;
+    legacyScore?: number;
+    focusRange?: { min: number; max: number };
+  }; // Retain original GMAT data; score using the Focus equivalent.
   gpa: { scale: GpaScale; value?: number | string; classTopPct?: number };
   workYears: number;
   progression: 0 | 1 | 2 | 3;
@@ -226,7 +231,7 @@ export function levers(i: Inputs) {
         x.test.focusEquiv < BENCH[x.degree][x.tier].muTest + BENCH[x.degree][x.tier].sdTest,
       apply: (x) => ({
         ...x,
-        test: { ...x.test, focusEquiv: Math.min(805, (x.test.focusEquiv ?? 0) + 30) },
+        test: { type: "GMAT_FOCUS", focusEquiv: Math.min(805, (x.test.focusEquiv ?? 0) + 30) },
       }),
     },
     {
@@ -352,6 +357,7 @@ const fail = (code: string, message: string): Check => ({ ok: false, code, messa
 // raw = exactly what the user typed. Do not hard-truncate in the UI (maxLength 4 at most),
 // so that "too many digits" can be reported instead of silently cut.
 export function validateTestScore(type: Exclude<TestType, "NONE">, raw: string): Check {
+  if (type === "GMAT_EARLIER") return validateEarlierEditionScore(raw);
   const t = raw.trim();
   if (t === "") return fail("EMPTY", "Enter your total score.");
   if (!/^\d+$/.test(t))
@@ -368,7 +374,7 @@ export function validateTestScore(type: Exclude<TestType, "NONE">, raw: string):
       return n % 10 === 0
         ? fail(
             "LOOKS_EARLIER_EDITION",
-            'GMAT Focus scores end in 5 (for example 645). A score ending in 0 is from the retired earlier GMAT edition: use "I have an earlier-edition score" to convert it.',
+            "GMAT Focus scores end in 5 (for example 645). Select GMAT (Earlier Edition) to enter a score ending in 0.",
           )
         : fail(
             "BAD_INCREMENT",

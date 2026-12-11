@@ -54,7 +54,6 @@ export function ProfileEvaluator() {
   const [step, setStep] = useState(0);
   const [input, setInput] = useState<Inputs>(initial);
   const [raw, setRaw] = useState(initialRaw);
-  const [legacy, setLegacy] = useState(false);
   const [checked, setChecked] = useState<boolean[]>([false, false, false, false]);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [result, setResult] = useState<Inputs | null>(null);
@@ -63,7 +62,7 @@ export function ProfileEvaluator() {
     years: validateWorkYears(raw.years),
   };
   if (input.test.type !== "NONE") {
-    if (legacy) {
+    if (input.test.type === "GMAT_EARLIER") {
       const converted = validateAndConvertEarlierEditionScore(raw.test);
       checks.test = converted.ok ? { ok: true, value: converted.value.focusEquivalent } : converted;
     } else checks.test = validateTestScore(input.test.type, raw.test);
@@ -101,6 +100,7 @@ export function ProfileEvaluator() {
               ? "numeric"
               : "decimal"
           }
+          maxLength={key === "test" || key === "focus" ? 4 : undefined}
           onChange={(event) => setRaw({ ...raw, [key]: event.target.value })}
           onBlur={() => setTouched({ ...touched, [key]: true })}
           aria-invalid={Boolean(error)}
@@ -168,17 +168,23 @@ export function ProfileEvaluator() {
           : { value: value("gpa") }),
       ...(raw.rank ? { classTopPct: value("rank") } : {}),
     };
+    let test: Inputs["test"];
+    if (input.test.type === "NONE") test = { type: "NONE" };
+    else if (input.test.type === "GMAT_EARLIER") {
+      const converted = validateAndConvertEarlierEditionScore(raw.test);
+      if (!converted.ok) return;
+      test = converted.value.testInput;
+    } else {
+      test = {
+        type: input.test.type,
+        focusEquiv: input.test.type === "GRE" ? value("focus") : value("test"),
+      };
+    }
     setResult({
       ...input,
       schoolsCount: value("schools"),
       workYears: value("years"),
-      test:
-        input.test.type === "NONE"
-          ? { type: "NONE" }
-          : {
-              type: legacy ? "GMAT_FOCUS" : input.test.type,
-              focusEquiv: input.test.type === "GRE" ? value("focus") : value("test"),
-            },
+      test,
       gpa,
       narrativeChecklist: checked.filter(Boolean).length as Inputs["narrativeChecklist"],
       ...(raw.months ? { monthsToDeadline: value("months") } : {}),
@@ -224,40 +230,26 @@ export function ProfileEvaluator() {
           input.test.type,
           [
             ["GMAT_FOCUS", "GMAT Focus"],
+            ["GMAT_EARLIER", "GMAT (Earlier Edition)"],
             ["GRE", "GRE"],
             ["NONE", "Not yet taken"],
           ],
           (type) => {
             setInput({ ...input, test: { type: type as Inputs["test"]["type"] } });
-            setLegacy(false);
             setRaw({ ...raw, test: "", focus: "" });
             setTouched({});
           },
         )}
-        {input.test.type === "GMAT_FOCUS" && (
-          <label className="flex items-center gap-3 text-sm">
-            <input
-              type="checkbox"
-              checked={legacy}
-              onChange={(e) => {
-                setLegacy(e.target.checked);
-                setRaw({ ...raw, test: "" });
-                setTouched({});
-              }}
-            />{" "}
-            I have an earlier-edition score
-          </label>
-        )}
         {input.test.type !== "NONE" &&
           field(
             "test",
-            legacy
+            input.test.type === "GMAT_EARLIER"
               ? "Earlier-edition GMAT total"
               : input.test.type === "GRE"
                 ? "GRE total (Verbal + Quant)"
                 : "GMAT Focus total",
           )}
-        {legacy &&
+        {input.test.type === "GMAT_EARLIER" &&
           (() => {
             const conversion = validateAndConvertEarlierEditionScore(raw.test);
             return conversion.ok ? (

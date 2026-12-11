@@ -41,6 +41,15 @@ export function ProfileResults({ input, onEdit }: { input: Inputs; onEdit: () =>
           ranking.
         </p>
       </div>
+      {input.test.type === "GMAT_EARLIER" &&
+        input.test.legacyScore != null &&
+        input.test.focusRange && (
+          <p className="text-sm leading-6 text-muted-foreground">
+            GMAT (Earlier Edition): {input.test.legacyScore}. Focus equivalent used:{" "}
+            {input.test.focusEquiv} (GMAC linked range {input.test.focusRange.min}–
+            {input.test.focusRange.max}; rounded midpoint).
+          </p>
+        )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Object.entries(result.pillars).map(([name, value]) => (
           <div key={name} className="border-b pb-4">

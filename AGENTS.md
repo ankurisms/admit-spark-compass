@@ -37,3 +37,5 @@ use the editor.
 
 - Keep profile benchmark placeholders and test concordance in dedicated browser-safe modules; reuse the pricing library for recommendations to prevent price drift.
 - GRE scoring requires an explicitly supplied GMAC Focus-equivalent score until verified comparison data is available; never invent a conversion.
+
+- Treat earlier-edition GMAT as a distinct evaluator test type and retain its original score and GMAC range alongside the scoring equivalent, so form selections and results remain auditable.

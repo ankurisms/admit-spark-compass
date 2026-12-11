@@ -78,8 +78,13 @@ export interface EarlierEditionConversion {
   legacyScore: number;
   focusEquivalent: number;
   focusRange: { min: number; max: number };
-  // Ready to pass into Inputs.test; both editions use the same scoring path.
-  testInput: { type: "GMAT_FOCUS"; focusEquiv: number };
+  // Preserve the selected edition and original score; scoring uses focusEquiv.
+  testInput: {
+    type: "GMAT_EARLIER";
+    focusEquiv: number;
+    legacyScore: number;
+    focusRange: { min: number; max: number };
+  };
 }
 
 /** Returns GMAC's linked range plus its midpoint for the single-score model. */
@@ -94,7 +99,12 @@ export function convertEarlierEditionScore(n: number): EarlierEditionConversion 
     legacyScore: n,
     focusEquivalent,
     focusRange: { min, max },
-    testInput: { type: "GMAT_FOCUS", focusEquiv: focusEquivalent },
+    testInput: {
+      type: "GMAT_EARLIER",
+      focusEquiv: focusEquivalent,
+      legacyScore: n,
+      focusRange: { min, max },
+    },
   };
 }
 
