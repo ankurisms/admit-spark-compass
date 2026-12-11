@@ -46,7 +46,7 @@ function FreeResources() {
   return (
     <main>
       <PageHero
-        eyebrow="Free Services"
+        eyebrow="Free Resources"
         title={
           <>
             Know where you stand.

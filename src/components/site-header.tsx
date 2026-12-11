@@ -5,7 +5,7 @@ import { Brand, buttonClasses } from "@/components/brand";
 import { cn } from "@/lib/utils";
 
 const navigation = [
-  { label: "Free Services", to: "/free-resources" },
+  { label: "Free Resources", to: "/free-resources" },
   { label: "What People Say", to: "/testimonials" },
   { label: "Pricing", to: "/pricing" },
   { label: "About Us", to: "/about" },

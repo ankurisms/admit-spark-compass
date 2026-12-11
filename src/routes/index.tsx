@@ -195,7 +195,7 @@ function Index() {
               </h2>
             </div>
             <Link to="/free-resources" className="inline-flex items-center gap-2 font-bold">
-              All free services <ArrowRight className="size-4" />
+              All free resources <ArrowRight className="size-4" />
             </Link>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
