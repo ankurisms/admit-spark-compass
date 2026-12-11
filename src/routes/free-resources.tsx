@@ -33,7 +33,7 @@ const resources = [
   },
   {
     eyebrow: "Admissions snapshot",
-    title: "Profile evaluation",
+    title: "Profile Evaluation",
     copy: "Assess your academics, experience, leadership, and story against your target school tier.",
     meta: "5 steps · 3–4 minutes",
     to: "/profile-evaluation" as const,
@@ -46,7 +46,7 @@ function FreeResources() {
   return (
     <main>
       <PageHero
-        eyebrow="Free services"
+        eyebrow="Free Services"
         title={
           <>
             Know where you stand.
@@ -54,7 +54,7 @@ function FreeResources() {
             <span className="italic text-coral">Then decide what’s next.</span>
           </>
         }
-        description="Useful diagnostics without a paywall, sign-up form, or hidden result gate. Everything runs privately in your browser."
+        description="Useful diagnostics without a paywall, sign-up form, or hidden result gate."
       />
       <section className="container-site py-14 sm:py-20">
         <div className="grid gap-6 lg:grid-cols-3">

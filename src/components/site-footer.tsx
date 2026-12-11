@@ -13,7 +13,10 @@ export function SiteFooter() {
               Make the application sound like you—on your best day.
             </h2>
           </div>
-          <Link to="/profile-evaluation" className="inline-flex shrink-0 items-center gap-2 font-bold text-lime">
+          <Link
+            to="/profile-evaluation"
+            className="inline-flex shrink-0 items-center gap-2 font-bold text-lime"
+          >
             Get your free evaluation <ArrowRight className="size-5" />
           </Link>
         </div>
@@ -21,29 +24,45 @@ export function SiteFooter() {
           <div className="sm:col-span-2">
             <Brand inverse />
             <p className="mt-4 max-w-sm text-sm leading-6 text-primary-foreground/70">
-              Thoughtful, one-to-one admissions consulting for global MBA, MiM, and MiF candidates.
+              Thoughtful, 1:1 admissions consulting for study programs at top global schools.
             </p>
           </div>
           <div>
             <p className="eyebrow mb-4 text-lime">Explore</p>
             <div className="flex flex-col items-start gap-3 text-sm text-primary-foreground/75">
-              <Link to="/free-resources" className="hover:text-lime">Free services</Link>
-              <Link to="/pricing" className="hover:text-lime">Pricing</Link>
-              <Link to="/testimonials" className="hover:text-lime">Admit outcomes</Link>
+              <Link to="/free-resources" className="hover:text-lime">
+                Free Micro GMAT
+              </Link>
+              <Link to="/free-resources" className="hover:text-lime">
+                Free Mini GMAT
+              </Link>
+              <Link to="/testimonials" className="hover:text-lime">
+                Customer Speak
+              </Link>
             </div>
           </div>
           <div>
             <p className="eyebrow mb-4 text-lime">NailAdmits</p>
             <div className="flex flex-col items-start gap-3 text-sm text-primary-foreground/75">
-              <Link to="/about" className="hover:text-lime">About Us</Link>
-              <Link to="/contact" className="hover:text-lime">Prepare an enquiry</Link>
-              <Link to="/tests/micro" className="hover:text-lime">Take the Micro test</Link>
+              <Link to="/about" className="hover:text-lime">
+                About Us
+              </Link>
+              <Link to="/pricing" className="hover:text-lime">
+                Pricing
+              </Link>
+              <Link to="/contact" className="hover:text-lime">
+                Enquiry
+              </Link>
             </div>
           </div>
         </div>
         <div className="border-t border-primary-foreground/20 pt-6 text-xs leading-5 text-primary-foreground/55">
           <p>© {new Date().getFullYear()} NailAdmits. Independent admissions consulting.</p>
-          <p className="mt-1">GMAT is a registered trademark of the Graduate Management Admission Council. NailAdmits is not affiliated with or endorsed by GMAC. Diagnostic scores and profile results are indicative only.</p>
+          <p className="mt-1">
+            GMAT is a registered trademark of the Graduate Management Admission Council. NailAdmits
+            is not affiliated with or endorsed by GMAC. Diagnostic scores and profile results are
+            indicative only.
+          </p>
         </div>
       </div>
     </footer>

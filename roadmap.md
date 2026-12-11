@@ -17,3 +17,7 @@
 - [x] Update the profile evaluator to the supplied v2 algorithm, five-step inputs, and result recommendations; verify rule tests and browser flows.
 
 - [x] Update evaluator calculations and form to the dropdown reference, preserving original GMAT scores and conversion ranges; verify tests and complete flows.
+
+- [x] Update homepage wording and service-card alignment; revise navigation and footer links.
+- [x] Remove requested panels from contact and About Us; revise bio, degree choices and Free Services copy.
+- [x] Verify updated pages, mobile navigation, footer destinations and enquiry flow.

@@ -5,9 +5,9 @@ import { Brand, buttonClasses } from "@/components/brand";
 import { cn } from "@/lib/utils";
 
 const navigation = [
-  { label: "Free services", to: "/free-resources" },
+  { label: "Free Services", to: "/free-resources" },
+  { label: "What People Say", to: "/testimonials" },
   { label: "Pricing", to: "/pricing" },
-  { label: "Results", to: "/testimonials" },
   { label: "About Us", to: "/about" },
 ] as const;
 
@@ -18,7 +18,9 @@ export function SiteHeader() {
   useEffect(() => setOpen(false), [pathname]);
 
   const isActive = (to: string) =>
-    pathname === to || (to === "/free-resources" && (pathname.startsWith("/tests/") || pathname === "/profile-evaluation"));
+    pathname === to ||
+    (to === "/free-resources" &&
+      (pathname.startsWith("/tests/") || pathname === "/profile-evaluation"));
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
@@ -31,7 +33,8 @@ export function SiteHeader() {
               to={item.to}
               className={cn(
                 "relative py-2 text-[0.82rem] font-bold text-muted-foreground transition hover:text-foreground",
-                isActive(item.to) && "text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:mx-auto after:h-0.5 after:w-5 after:bg-coral",
+                isActive(item.to) &&
+                  "text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:mx-auto after:h-0.5 after:w-5 after:bg-coral",
               )}
             >
               {item.label}
@@ -54,7 +57,10 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <nav className="border-t bg-background px-4 pb-6 pt-3 lg:hidden" aria-label="Mobile navigation">
+        <nav
+          className="border-t bg-background px-4 pb-6 pt-3 lg:hidden"
+          aria-label="Mobile navigation"
+        >
           <div className="container-site flex flex-col">
             {navigation.map((item) => (
               <Link key={item.to} to={item.to} className="border-b py-4 text-base font-bold">
