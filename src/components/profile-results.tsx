@@ -146,8 +146,7 @@ export function ProfileResults({ input, onEdit }: { input: Inputs; onEdit: () =>
         <ArrowLeft /> Adjust inputs
       </Button>
       <p className="text-xs leading-5 text-muted-foreground">
-        Your inputs stay in this browser. Nothing is stored or sent. Report original grades on
-        applications; GPA equivalents are approximate.
+        Report original grades on applications; GPA equivalents are approximate.
       </p>
     </div>
   );
