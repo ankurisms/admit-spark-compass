@@ -32,8 +32,8 @@ const outcomes = [
   { school: "LSE", location: "London, UK" },
   { school: "Esade", location: "Barcelona, Spain" },
   { school: "UBC Sauder", location: "Vancouver, Canada" },
-  { school: "Purdue", location: "Indiana, USA" },
-  { school: "Gies UIUC", location: "Illinois, USA" },
+  { school: "Purdue", location: "Indiana, US" },
+  { school: "Gies UIUC", location: "Illinois, US" },
   { school: "HHL", location: "Leipzig, Germany" },
 ];
 
