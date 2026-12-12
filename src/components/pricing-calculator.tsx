@@ -35,7 +35,6 @@ export function PricingCalculator() {
         <h2 className="mt-3 font-display text-4xl">A sharper story for every school.</h2>
         <div className="mt-6 flex items-end gap-2">
           <span className="font-display text-7xl leading-none">${applicationTotal}</span>
-          <span className="pb-1 text-xs text-muted-foreground">one-time</span>
         </div>
         <fieldset className="mt-7">
           <legend className="text-sm font-bold">Number of schools</legend>

@@ -1,5 +1,7 @@
 # NailAdmits roadmap
 
+- [x] Export the existing NailAdmits logo for portfolio use and verify the requested Resources, Contact, and Pricing wording.
+
 - [x] Build the original NailAdmits visual system, shared navigation, and footer.
 - [x] Add landing, free services, pricing, testimonials, consultant bio, and enquiry pages.
 - [x] Implement adaptive Micro and Mini GMAT tests with timers, scoring, and answer review.

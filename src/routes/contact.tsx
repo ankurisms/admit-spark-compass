@@ -20,7 +20,7 @@ function Contact() {
         eyebrow="Start a conversation"
         title={
           <>
-            Tell me where
+            Tell us where
             <br />
             you want to <span className="italic text-coral">go next.</span>
           </>

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/free-resources")({
 const resources = [
   {
     eyebrow: "Quick diagnostic",
-    title: "Micro test",
+    title: "Micro Test",
     copy: "Ten adaptive Quant and Verbal questions for a fast readiness snapshot.",
     meta: "10 questions · 15 minutes",
     to: "/tests/micro" as const,
@@ -24,7 +24,7 @@ const resources = [
   },
   {
     eyebrow: "Fuller diagnostic",
-    title: "Mini test",
+    title: "Mini Test",
     copy: "Twenty-four adaptive questions, section insights, and a complete explanation review.",
     meta: "24 questions · 40 minutes",
     to: "/tests/mini" as const,
