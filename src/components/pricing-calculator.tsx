@@ -18,7 +18,7 @@ const applicationFeatures = [
   "School shortlisting",
   "Resume development",
   "Comprehensive application strategy",
-  "Comprehensive application review",
+  "Detailed application review",
 ];
 
 export function PricingCalculator() {
