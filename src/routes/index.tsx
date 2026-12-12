@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () =>
     pageHead(
-      "NailAdmits | Nail the story. Win the admit.",
+      "NailAdmits",
       "Global MBA, MiM, and MiF admissions consulting with Ankur Bhatia. Application prep, interview coaching, free GMAT tests, and profile evaluation.",
     ),
 });
