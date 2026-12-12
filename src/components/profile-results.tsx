@@ -105,7 +105,7 @@ export function ProfileResults({ input, onEdit }: { input: Inputs; onEdit: () =>
                 {result.applicationPrep.schools === 1 ? "school" : "schools"}
               </p>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                School shortlisting, resume, detailed application strategy and review.
+                School shortlisting, resume, comprehensive application strategy and review.
               </p>
             </div>
           )}

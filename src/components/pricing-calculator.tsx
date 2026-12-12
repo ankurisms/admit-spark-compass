@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils";
 const applicationFeatures = [
   "School shortlisting",
   "Resume development",
-  "Detailed application strategy",
-  "Detailed application review",
+  "Comprehensive application strategy",
+  "Comprehensive application review",
 ];
 
 export function PricingCalculator() {
