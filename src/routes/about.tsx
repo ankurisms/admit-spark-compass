@@ -60,7 +60,7 @@ function About() {
                 {
                   icon: GraduationCap,
                   title: "Been through it",
-                  copy: "First-hand experience across European school applications.",
+                  copy: "First-hand experience across International school applications.",
                 },
                 {
                   icon: Sparkles,
