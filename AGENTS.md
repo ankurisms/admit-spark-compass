@@ -42,3 +42,4 @@ use the editor.
 
 - Treat earlier-edition GMAT as a distinct evaluator test type and retain its original score and GMAC range alongside the scoring equivalent, so form selections and results remain auditable.
 - Keep contact email configuration and encoded draft-link construction in the browser-safe contact module, so all contact surfaces share one address without automatic delivery.
+- Share the Open Graph description constant between the root fallback and pageHead, independently of SEO descriptions, to keep share metadata consistent without changing search metadata.

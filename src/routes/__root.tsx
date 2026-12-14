@@ -5,6 +5,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { OPEN_GRAPH_DESCRIPTION } from "@/lib/seo";
 
 function NotFoundComponent() {
   return <main className="container-site grid min-h-[65vh] place-items-center py-20 text-center"><div><p className="eyebrow text-coral">404 · Wrong turn</p><h1 className="mt-4 font-display text-7xl">This page missed the shortlist.</h1><p className="mx-auto mt-4 max-w-md text-muted-foreground">The page you’re looking for doesn’t exist or has moved.</p><Link to="/" className="mt-7 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground">Back to NailAdmits</Link></div></main>;
@@ -26,7 +27,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "One-to-one admissions consulting, application reviews, interview preparation, and free GMAT diagnostics with Ankur Bhatia." },
       { name: "author", content: "NailAdmits" },
       { property: "og:title", content: "NailAdmits | Global Admissions Consulting" },
-      { property: "og:description", content: "Sharper stories. Stronger applications. Thoughtful admissions consulting for global business schools." },
+      { property: "og:description", content: OPEN_GRAPH_DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
