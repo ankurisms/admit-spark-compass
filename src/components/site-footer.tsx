@@ -51,12 +51,15 @@ export function SiteFooter() {
               <Link to="/pricing" className="hover:text-lime">
                 Pricing
               </Link>
-              <Link to="/contact" className="hover:text-lime">
-                Enquiry
-              </Link>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="break-all hover:text-lime">
-                {CONTACT_EMAIL}
-              </a>
+              <p className="flex flex-wrap items-center gap-x-1.5">
+                <Link to="/contact" className="hover:text-lime">
+                  Enquiry
+                </Link>
+                <span aria-hidden="true">/</span>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-lime">
+                  Email
+                </a>
+              </p>
             </div>
           </div>
         </div>
