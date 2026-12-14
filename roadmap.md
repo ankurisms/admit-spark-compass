@@ -14,7 +14,7 @@
 - [x] Match Sayantani and Apurv testimonial typography to Aman's.
 - [x] Replace the homepage school-name strip with the supplied official school logos.
 - [ ] Point consultation CTAs to Ankur's public Calendly scheduling link (waiting for the URL; no Calendly API integration is needed for a booking button).
-- [ ] Connect the enquiry flow to Ankur's email (waiting for the address).
+- [ ] Add visitor-controlled email and Gmail enquiry drafts to hello@nailadmits.com, direct email links and the 2,000-character limit; verify and publish.
 
 - [x] Update the profile evaluator to the supplied v2 algorithm, five-step inputs, and result recommendations; verify rule tests and browser flows.
 

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { DirectEmail } from "@/components/direct-email";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
@@ -30,6 +31,7 @@ function Contact() {
       <section className="container-site grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.2fr_0.8fr]">
         <EnquiryForm />
         <aside className="lg:pt-8">
+          <DirectEmail />
           <p className="eyebrow text-coral">A useful first note</p>
           <h2 className="mt-4 font-display text-4xl">What to include</h2>
           <ul className="mt-6 space-y-5">

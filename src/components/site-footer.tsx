@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Brand } from "@/components/brand";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 export function SiteFooter() {
   return (
@@ -53,6 +54,9 @@ export function SiteFooter() {
               <Link to="/contact" className="hover:text-lime">
                 Enquiry
               </Link>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="break-all hover:text-lime">
+                {CONTACT_EMAIL}
+              </a>
             </div>
           </div>
         </div>
