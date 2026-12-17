@@ -11,31 +11,25 @@ import {
 } from "lucide-react";
 import { buttonClasses } from "@/components/brand";
 import { pageHead } from "@/lib/seo";
-import lbsLogo from "@/assets/school-lbs.png.asset.json";
-import lseLogo from "@/assets/school-lse-red.png.asset.json";
-import esadeLogo from "@/assets/school-esade.png.asset.json";
-import giesLogo from "@/assets/school-gies.png.asset.json";
-import hhlLogo from "@/assets/school-hhl.png.asset.json";
-import purdueLogo from "@/assets/school-purdue.png.asset.json";
-import ubcLogo from "@/assets/school-ubc.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () =>
     pageHead(
-      "NailAdmits",
+      "NailAdmits | Global MBA, MiM & MiF Admissions Consulting",
       "Global MBA, MiM, and MiF admissions consulting with Ankur Bhatia. Application prep, interview coaching, free GMAT tests, and profile evaluation.",
+      "/",
     ),
 });
 
 const schools = [
-  { name: "London Business School", logo: lbsLogo },
-  { name: "London School of Economics", logo: lseLogo },
-  { name: "Esade", logo: esadeLogo },
-  { name: "UBC Sauder School of Business", logo: ubcLogo },
-  { name: "Gies College of Business, University of Illinois", logo: giesLogo },
-  { name: "Purdue University", logo: purdueLogo },
-  { name: "HHL Leipzig Graduate School of Management", logo: hhlLogo },
+  { name: "London Business School", logo: "/images/school-lbs.png" },
+  { name: "London School of Economics", logo: "/images/school-lse-red.png" },
+  { name: "Esade", logo: "/images/school-esade.png" },
+  { name: "UBC Sauder School of Business", logo: "/images/school-ubc.png" },
+  { name: "Gies College of Business, University of Illinois", logo: "/images/school-gies.png" },
+  { name: "Purdue University", logo: "/images/school-purdue.png" },
+  { name: "HHL Leipzig Graduate School of Management", logo: "/images/school-hhl.png" },
 ];
 
 function Index() {
@@ -120,7 +114,7 @@ function Index() {
                 className={`grid h-16 place-items-center rounded-xl bg-card px-4 sm:h-20 ${index === schools.length - 1 ? "col-span-2 sm:col-span-1" : ""}`}
               >
                 <img
-                  src={school.logo.url}
+                  src={school.logo}
                   alt={school.name}
                   className="max-h-10 max-w-full object-contain sm:max-h-14"
                 />

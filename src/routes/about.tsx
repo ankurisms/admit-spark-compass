@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { GraduationCap, School, Sparkles } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { pageHead } from "@/lib/seo";
-import ankurPortrait from "@/assets/ankur-bhatia.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   component: About,
@@ -10,6 +9,7 @@ export const Route = createFileRoute("/about")({
     pageHead(
       "About Ankur Bhatia | NailAdmits",
       "Meet Ankur Bhatia, HHL full-time MBA and founder of NailAdmits, helping candidates build thoughtful applications for leading global schools.",
+      "/about",
     ),
 });
 
@@ -32,7 +32,7 @@ function About() {
           <div>
             <div className="paper-grid overflow-hidden rounded-3xl bg-lime p-6 sm:p-8">
               <img
-                src={ankurPortrait.url}
+                src="/images/ankur-bhatia.jpg"
                 alt="Ankur Bhatia, founder of NailAdmits"
                 className="aspect-[4/5] w-full rotate-1 rounded-2xl border-2 border-primary object-cover object-[center_28%] shadow-editorial"
               />
