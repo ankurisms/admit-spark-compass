@@ -8,6 +8,7 @@ export const Route = createFileRoute("/pricing")({
   head: () => pageHead(
     "Admissions Consulting Pricing | NailAdmits",
     "Simple NailAdmits pricing: application prep for 1, 3, or 5 schools, interview prep for up to five mocks, and custom admissions support.",
+    "/pricing",
   ),
 });
 

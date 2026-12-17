@@ -9,6 +9,7 @@ export const Route = createFileRoute("/about")({
     pageHead(
       "About Ankur Bhatia | NailAdmits",
       "Meet Ankur Bhatia, HHL full-time MBA and founder of NailAdmits, helping candidates build thoughtful applications for leading global schools.",
+      "/about",
     ),
 });
 

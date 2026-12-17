@@ -11,6 +11,7 @@ export const Route = createFileRoute("/contact")({
     pageHead(
       "Start a Conversation | NailAdmits",
       "Prepare a concise NailAdmits enquiry for application preparation, interview coaching, or a free profile discussion with Ankur Bhatia.",
+      "/contact",
     ),
 });
 

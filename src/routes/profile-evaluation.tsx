@@ -9,6 +9,7 @@ export const Route = createFileRoute("/profile-evaluation")({
     pageHead(
       "Free Profile Evaluation | NailAdmits",
       "Get a private MBA or MiM profile-fit evaluation with target-tier benchmarks, four pillar indicators, practical next steps, and tailored support.",
+      "/profile-evaluation",
     ),
 });
 

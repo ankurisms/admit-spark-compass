@@ -9,6 +9,7 @@ export const Route = createFileRoute("/free-resources")({
     pageHead(
       "Free GMAT Tests & Profile Evaluation | NailAdmits",
       "Take a free adaptive GMAT Micro or Mini test and get an instant, private profile evaluation with NailAdmits.",
+      "/free-resources",
     ),
 });
 

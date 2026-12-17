@@ -4,7 +4,15 @@ import { PageHero } from "@/components/page-hero";
 import { ConsultationLink } from "@/components/consultation-link";
 import { pageHead } from "@/lib/seo";
 
-export const Route = createFileRoute("/testimonials")({ component: Testimonials, head: () => pageHead("Candidate Testimonials & Admit Outcomes | NailAdmits", "Read candidate stories from Sayantani, Apurv, and Aman, and explore admits secured with Ankur Bhatia’s guidance at leading global schools.") });
+export const Route = createFileRoute("/testimonials")({
+  component: Testimonials,
+  head: () =>
+    pageHead(
+      "Candidate Testimonials & Admit Outcomes | NailAdmits",
+      "Read candidate stories from Sayantani, Apurv, and Aman, and explore admits secured with Ankur Bhatia’s guidance at leading global schools.",
+      "/testimonials",
+    ),
+});
 
 const testimonials = [
   {
