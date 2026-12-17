@@ -1,6 +1,6 @@
 const SITE_URL = "https://nailadmits.com";
 
-const DEFAULT_OG_IMAGE = `${SITE_URL}/images/ankur-bhatia.jpg`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-default.png`;
 
 export const DEFAULT_DESCRIPTION =
   "One-to-one admissions consulting, application reviews, interview preparation, and free GMAT diagnostics with Ankur Bhatia.";
@@ -19,9 +19,12 @@ export function pageHead(title: string, description: string, path: string) {
       { property: "og:url", content: canonicalUrl },
       { property: "og:site_name", content: "NailAdmits" },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "NailAdmits - MBA Admissions Consulting",
+        content:
+          "NailAdmits banner featuring Ankur Bhatia and the tagline “Nail the story. Win the admit.”",
       },
 
       { name: "twitter:card", content: "summary_large_image" },
