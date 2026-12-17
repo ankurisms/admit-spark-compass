@@ -1,47 +1,31 @@
-# Admit Spark Compass
+# NailAdmits
 
-I want to create a consulting portal for top global school admissions and application reviews.
-The website should be named NailAdmits
+NailAdmits is an admissions consulting platform for applicants to graduate business programs. The site brings together admissions guidance, application preparation resources, profile evaluation, and practice tests.
 
-The following pages need to added below: 
-1. Landing page / Hero page: Helped candidates secure admits from LBS, LSE, Esade, UBC Sauder, Purdue, Gies UIUC, HHL
-2. Free services
-- Tests: Micro test, Mini test
-- Free profile evaluation?
-3. Pricing
-- Application prep
-1 school ($149)
-3 schools ($349)
-5 schools ($549)
+## Technology
 
-- Interview prep
-$99 for the first mock session and feedback
-$79 for every additional session
-
-4. Testimonials
-5. Consultant bio: About Ankur Bhatia (HHL FT-MBA, ESMT Berlin admit and interview call from RSM, Rotterdam. Helped candidates secure admits from LBS, LSE, Esade, UBC Sauder, Purdue, Gies UIUC, HHL)
-
-Attaching algorithms for free GMAT simulated tests, scoring, prototype for reference. The cues have been taken from Ameer Khatri consulting etc. and the brand names / references / personal. or unique details need to be removed completely.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://admit-spark-compass.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/82875b33-11fd-4a75-b040-27c7bad91aaf).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- React and TypeScript
+- TanStack Start and TanStack Router
+- Vite
+- Tailwind CSS
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install [Bun](https://bun.sh/) and then run:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+```
+
+The development server starts locally and supports hot reloading.
+
+## Available commands
+
+```sh
+bun run build       # Create a production build
+bun run build:dev   # Create a development-mode build
+bun run test        # Run the test suite
+bun run test:watch  # Run tests in watch mode
+bun run lint        # Check the code with ESLint
 ```
