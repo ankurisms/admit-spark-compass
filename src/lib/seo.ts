@@ -2,6 +2,9 @@ const SITE_URL = "https://nailadmits.com";
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-default.png`;
 
+export const SOCIAL_DESCRIPTION =
+  "Admissions consulting for top global schools. Free diagnostic GMAT tests and quick profile evaluation.";
+
 export const DEFAULT_DESCRIPTION =
   "One-to-one admissions consulting, application reviews, interview preparation, and free GMAT diagnostics with Ankur Bhatia.";
 
@@ -14,7 +17,7 @@ export function pageHead(title: string, description: string, path: string) {
       { name: "description", content: description },
 
       { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { property: "og:description", content: SOCIAL_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl },
       { property: "og:site_name", content: "NailAdmits" },
@@ -29,7 +32,7 @@ export function pageHead(title: string, description: string, path: string) {
 
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
+      { name: "twitter:description", content: SOCIAL_DESCRIPTION },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: canonicalUrl }],
