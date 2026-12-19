@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { calculateScore, estimatePercentile, GMAT_TESTS, ordinalSuffix, selectNextQuestion, updateTheta, type GmatResponse } from "@/lib/gmat";
+import {
+  calculateScore,
+  estimatePercentile,
+  GMAT_TESTS,
+  ordinalSuffix,
+  selectNextQuestion,
+  updateTheta,
+  type GmatResponse,
+} from "@/lib/gmat";
 
-const correctResponses = (type: "micro" | "mini"): GmatResponse[] => GMAT_TESTS[type].bank.map((question) => ({ questionId: question.id, selectedIndex: question.correctIndex }));
+const correctResponses = (type: "micro" | "mini"): GmatResponse[] =>
+  GMAT_TESTS[type].bank.map((question) => ({
+    questionId: question.id,
+    selectedIndex: question.correctIndex,
+  }));
 describe("GMAT diagnostic rules", () => {
   it("keeps the Micro test at 10 questions and 15 minutes", () => {
     expect(GMAT_TESTS.micro.bank).toHaveLength(10);
@@ -47,8 +59,14 @@ describe("GMAT diagnostic rules", () => {
     const bank = GMAT_TESTS.micro.bank;
     const first = bank.find((question) => question.id === 1)!;
     const second = bank.find((question) => question.id === 7)!;
-    const strongResponses = [{ questionId: 1, selectedIndex: first.correctIndex }, { questionId: 7, selectedIndex: second.correctIndex }];
-    const weakResponses = [{ questionId: 1, selectedIndex: 0 }, { questionId: 7, selectedIndex: 0 }];
+    const strongResponses = [
+      { questionId: 1, selectedIndex: first.correctIndex },
+      { questionId: 7, selectedIndex: second.correctIndex },
+    ];
+    const weakResponses = [
+      { questionId: 1, selectedIndex: 0 },
+      { questionId: 7, selectedIndex: 0 },
+    ];
     const strongTheta = updateTheta(updateTheta(0, first, true), second, true);
     const weakTheta = updateTheta(updateTheta(0, first, false), second, false);
     expect(selectNextQuestion("micro", strongResponses, strongTheta)?.id).toBe(2);
@@ -57,7 +75,9 @@ describe("GMAT diagnostic rules", () => {
 
   it("counts unanswered questions in the denominator instead of rewarding an early timeout", () => {
     const first = GMAT_TESTS.micro.bank[0]!;
-    const score = calculateScore("micro", [{ questionId: first.id, selectedIndex: first.correctIndex }]);
+    const score = calculateScore("micro", [
+      { questionId: first.id, selectedIndex: first.correctIndex },
+    ]);
     expect(score).toBe(275);
     expect(score).toBeLessThan(805);
   });

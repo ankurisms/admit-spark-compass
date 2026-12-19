@@ -1,7 +1,13 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Check, Clipboard, FileText } from "lucide-react";
 import { buttonClasses } from "@/components/brand";
-import { CONTACT_EMAIL, ENQUIRY_NOTE_LIMIT, ENQUIRY_NOTE_WARNING, enquiryEmailLinks, limitEnquiryNote } from "@/lib/contact";
+import {
+  CONTACT_EMAIL,
+  ENQUIRY_NOTE_LIMIT,
+  ENQUIRY_NOTE_WARNING,
+  enquiryEmailLinks,
+  limitEnquiryNote,
+} from "@/lib/contact";
 
 const inputClass = "mt-2 min-h-12 w-full rounded-xl border bg-card px-4 text-sm";
 
@@ -114,7 +120,10 @@ export function EnquiryForm() {
                 onChange={(e) => setForm({ ...form, note: limitEnquiryNote(e.target.value) })}
                 placeholder="Target schools, application timeline, current GMAT/GRE, and the challenge you want to solve…"
               />
-              <span id="enquiry-note-count" className={`mt-1 block text-right text-xs font-normal ${form.note.length >= ENQUIRY_NOTE_WARNING ? "text-coral" : "text-muted-foreground"}`}>
+              <span
+                id="enquiry-note-count"
+                className={`mt-1 block text-right text-xs font-normal ${form.note.length >= ENQUIRY_NOTE_WARNING ? "text-coral" : "text-muted-foreground"}`}
+              >
                 {form.note.length} / {ENQUIRY_NOTE_LIMIT}
               </span>
             </label>
@@ -130,7 +139,8 @@ export function EnquiryForm() {
           </span>
           <h2 className="mt-5 font-display text-4xl">Your brief is ready.</h2>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Your brief is ready. Send it to us by email, or copy it and share it your way. Nothing is sent until you press send in your email app.
+            Your brief is ready. Send it to us by email, or copy it and share it your way. Nothing
+            is sent until you press send in your email app.
           </p>
           <textarea
             aria-label="Prepared enquiry brief"
@@ -140,7 +150,9 @@ export function EnquiryForm() {
             className="mt-6 w-full resize-none rounded-xl border bg-muted/50 p-4 font-mono text-xs leading-5"
           />
           <div className="mt-5 flex flex-wrap gap-3">
-            <a href={emailLinks.mailto} className={buttonClasses.primary}>Email this enquiry</a>
+            <a href={emailLinks.mailto} className={buttonClasses.primary}>
+              Email this enquiry
+            </a>
             <button type="button" onClick={copyBrief} className={buttonClasses.outline}>
               {copied ? <Check className="size-4" /> : <Clipboard className="size-4" />}
               {copied ? "Copied" : "Copy enquiry"}
@@ -157,10 +169,24 @@ export function EnquiryForm() {
               Edit details
             </button>
           </div>
-          {copyError && <p role="status" className="mt-3 text-xs text-muted-foreground">{copyError}</p>}
-          <a href={emailLinks.gmail} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block min-h-11 py-3 text-sm font-bold underline underline-offset-4">Open in Gmail instead</a>
+          {copyError && (
+            <p role="status" className="mt-3 text-xs text-muted-foreground">
+              {copyError}
+            </p>
+          )}
+          <a
+            href={emailLinks.gmail}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block min-h-11 py-3 text-sm font-bold underline underline-offset-4"
+          >
+            Open in Gmail instead
+          </a>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            Prefer to write it yourself? Email us at <a href={`mailto:${CONTACT_EMAIL}`} className="break-all underline underline-offset-4">{CONTACT_EMAIL}</a>
+            Prefer to write it yourself? Email us at{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="break-all underline underline-offset-4">
+              {CONTACT_EMAIL}
+            </a>
           </p>
         </div>
       )}

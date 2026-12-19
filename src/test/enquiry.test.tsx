@@ -44,7 +44,9 @@ describe("Visitor-controlled enquiry email", () => {
     const mail = new URL(links.mailto);
     const gmail = new URL(links.gmail);
     expect(mail.pathname).toBe(CONTACT_EMAIL);
-    expect(mail.searchParams.get("subject")).toBe("NailAdmits enquiry: Application prep — 1 school ($199) (MiM)");
+    expect(mail.searchParams.get("subject")).toBe(
+      "NailAdmits enquiry: Application prep — 1 school ($199) (MiM)",
+    );
     expect(mail.searchParams.get("body")).toBe(brief);
     expect(gmail.searchParams.get("to")).toBe(CONTACT_EMAIL);
     expect(gmail.searchParams.get("su")).toBe(mail.searchParams.get("subject"));
@@ -54,14 +56,32 @@ describe("Visitor-controlled enquiry email", () => {
   it("limits context to 2000 characters and preserves it through editing", () => {
     expect(limitEnquiryNote("x".repeat(2100))).toBe("x".repeat(2000));
     render(<EnquiryForm />);
-    fireEvent.change(screen.getByRole("textbox", { name: "Your name" }), { target: { value: "Test Candidate" } });
-    fireEvent.change(screen.getByRole("textbox", { name: "Email address" }), { target: { value: "candidate@example.com" } });
-    fireEvent.change(screen.getByRole("textbox", { name: "What would you like help with?" }), { target: { value: "x".repeat(2100) } });
-    expect(screen.getByRole<HTMLTextAreaElement>("textbox", { name: "What would you like help with?" }).value).toHaveLength(2000);
+    fireEvent.change(screen.getByRole("textbox", { name: "Your name" }), {
+      target: { value: "Test Candidate" },
+    });
+    fireEvent.change(screen.getByRole("textbox", { name: "Email address" }), {
+      target: { value: "candidate@example.com" },
+    });
+    fireEvent.change(screen.getByRole("textbox", { name: "What would you like help with?" }), {
+      target: { value: "x".repeat(2100) },
+    });
+    expect(
+      screen.getByRole<HTMLTextAreaElement>("textbox", { name: "What would you like help with?" })
+        .value,
+    ).toHaveLength(2000);
     fireEvent.click(screen.getByRole("button", { name: "Create my enquiry brief" }));
-    const brief = screen.getByRole<HTMLTextAreaElement>("textbox", { name: "Prepared enquiry brief" }).value;
-    expect(new URL(screen.getByRole<HTMLAnchorElement>("link", { name: "Email this enquiry" }).href).searchParams.get("body")).toBe(brief);
+    const brief = screen.getByRole<HTMLTextAreaElement>("textbox", {
+      name: "Prepared enquiry brief",
+    }).value;
+    expect(
+      new URL(
+        screen.getByRole<HTMLAnchorElement>("link", { name: "Email this enquiry" }).href,
+      ).searchParams.get("body"),
+    ).toBe(brief);
     fireEvent.click(screen.getByRole("button", { name: "Edit details" }));
-    expect(screen.getByRole<HTMLTextAreaElement>("textbox", { name: "What would you like help with?" }).value).toBe("x".repeat(2000));
+    expect(
+      screen.getByRole<HTMLTextAreaElement>("textbox", { name: "What would you like help with?" })
+        .value,
+    ).toBe("x".repeat(2000));
   });
 });

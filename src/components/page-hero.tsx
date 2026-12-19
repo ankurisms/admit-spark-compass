@@ -1,6 +1,16 @@
 import type { ReactNode } from "react";
 
-export function PageHero({ eyebrow, title, description, children }: { eyebrow: string; title: ReactNode; description: string; children?: ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  children,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  description: string;
+  children?: ReactNode;
+}) {
   return (
     <section className="border-b bg-secondary/45">
       <div className="container-site py-14 sm:py-20">

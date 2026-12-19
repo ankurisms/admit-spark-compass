@@ -47,7 +47,9 @@ export function PricingCalculator() {
                 onClick={() => setSchools(item.schools)}
                 className={cn(
                   "min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-bold transition",
-                  schools === item.schools ? "border-primary bg-lime text-lime-foreground" : "hover:border-coral",
+                  schools === item.schools
+                    ? "border-primary bg-lime text-lime-foreground"
+                    : "hover:border-coral",
                 )}
               >
                 {item.schools}
@@ -59,7 +61,8 @@ export function PricingCalculator() {
         <ul className="my-7 flex-1 space-y-3 border-t pt-6">
           {applicationFeatures.map((feature) => (
             <li key={feature} className="flex gap-3 text-sm leading-6">
-              <Check className="mt-1 size-4 shrink-0 text-success" />{feature}
+              <Check className="mt-1 size-4 shrink-0 text-success" />
+              {feature}
             </li>
           ))}
         </ul>
@@ -82,15 +85,24 @@ export function PricingCalculator() {
             className="mt-3 min-h-12 w-full rounded-xl border bg-background px-4 text-foreground"
           >
             {INTERVIEW_SESSION_OPTIONS.map((count) => (
-              <option key={count} value={count}>{count} {count === 1 ? "session" : "sessions"}</option>
+              <option key={count} value={count}>
+                {count} {count === 1 ? "session" : "sessions"}
+              </option>
             ))}
           </select>
         </label>
-        <p className="mt-2 text-xs text-muted-foreground">$99 for the first mock; $79 for each additional session.</p>
+        <p className="mt-2 text-xs text-muted-foreground">
+          $99 for the first mock; $79 for each additional session.
+        </p>
         <ul className="my-7 flex-1 space-y-3 border-t pt-6">
-          {["Realistic one-to-one mock interview", "Detailed feedback on content and delivery", "Focused priorities for your next session"].map((feature) => (
+          {[
+            "Realistic one-to-one mock interview",
+            "Detailed feedback on content and delivery",
+            "Focused priorities for your next session",
+          ].map((feature) => (
             <li key={feature} className="flex gap-3 text-sm leading-6">
-              <Check className="mt-1 size-4 shrink-0 text-success" />{feature}
+              <Check className="mt-1 size-4 shrink-0 text-success" />
+              {feature}
             </li>
           ))}
         </ul>
@@ -102,11 +114,14 @@ export function PricingCalculator() {
         <p className="eyebrow mt-6 text-lime">Custom</p>
         <h2 className="mt-3 font-display text-4xl">Support shaped around your journey.</h2>
         <p className="mt-6 text-sm leading-7 text-primary-foreground/70">
-          Need a different combination of schools, sessions, or application support? Tell us what you are working toward and we will shape a plan with you.
+          Need a different combination of schools, sessions, or application support? Tell us what
+          you are working toward and we will shape a plan with you.
         </p>
         <div className="my-7 flex-1 border-t border-primary-foreground/20 pt-6">
           <p className="font-display text-4xl text-lime">Let’s discuss.</p>
-          <p className="mt-3 text-sm text-primary-foreground/60">Pricing depends on the support you need.</p>
+          <p className="mt-3 text-sm text-primary-foreground/60">
+            Pricing depends on the support you need.
+          </p>
         </div>
         <Link to="/contact" className={cn(buttonClasses.lime, "w-full")}>
           Contact us <ArrowRight className="size-4" />

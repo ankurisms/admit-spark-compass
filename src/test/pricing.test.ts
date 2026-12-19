@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { APPLICATION_PACKAGES, DEFAULT_APPLICATION_SCHOOLS, DEFAULT_INTERVIEW_SESSIONS, INTERVIEW_SESSION_OPTIONS, calculateInterviewTotal, calculatePackageTotal } from "@/lib/pricing";
+import {
+  APPLICATION_PACKAGES,
+  DEFAULT_APPLICATION_SCHOOLS,
+  DEFAULT_INTERVIEW_SESSIONS,
+  INTERVIEW_SESSION_OPTIONS,
+  calculateInterviewTotal,
+  calculatePackageTotal,
+} from "@/lib/pricing";
 
 describe("NailAdmits pricing", () => {
   it("defaults to three schools and one mock session", () => {
@@ -13,7 +20,11 @@ describe("NailAdmits pricing", () => {
   });
 
   it("charges exactly $199, $349, and $549 for 1, 3, and 5 schools", () => {
-    expect(APPLICATION_PACKAGES.map((item) => [item.schools, item.price])).toEqual([[1, 199], [3, 349], [5, 549]]);
+    expect(APPLICATION_PACKAGES.map((item) => [item.schools, item.price])).toEqual([
+      [1, 199],
+      [3, 349],
+      [5, 549],
+    ]);
   });
 
   it("charges $99 for the first mock and $79 for every additional session", () => {
