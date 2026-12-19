@@ -78,12 +78,14 @@ export function selectNextQuestion(
   }
 
   const target = clamp(3 + theta, 1, 5);
-  return [...pool].sort(
-    (a, b) =>
-      Math.abs(a.difficulty - target) - Math.abs(b.difficulty - target) ||
-      b.difficulty - a.difficulty ||
-      a.id - b.id,
-  )[0] ?? null;
+  return (
+    [...pool].sort(
+      (a, b) =>
+        Math.abs(a.difficulty - target) - Math.abs(b.difficulty - target) ||
+        b.difficulty - a.difficulty ||
+        a.id - b.id,
+    )[0] ?? null
+  );
 }
 
 export function calculateScore(type: TestType, responses: GmatResponse[]) {
