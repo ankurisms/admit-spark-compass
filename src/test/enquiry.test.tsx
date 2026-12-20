@@ -12,6 +12,7 @@ describe("Enquiry target degrees", () => {
     expect(Array.from(degree.options, (option) => option.value)).toEqual([
       "MBA",
       "MiM",
+      "Other",
       "Not decided yet",
     ]);
   });
