@@ -88,6 +88,7 @@ export function EnquiryForm() {
               >
                 <option>MBA</option>
                 <option>MiM</option>
+                <option>Other</option>
                 <option>Not decided yet</option>
               </select>
             </label>
