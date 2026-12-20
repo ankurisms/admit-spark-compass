@@ -78,6 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:description", content: SOCIAL_DESCRIPTION },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [

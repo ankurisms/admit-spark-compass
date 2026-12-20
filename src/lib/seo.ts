@@ -8,8 +8,14 @@ export const SOCIAL_DESCRIPTION =
 export const DEFAULT_DESCRIPTION =
   "One-to-one admissions consulting, application reviews, interview preparation, and free GMAT diagnostics with Ankur Bhatia.";
 
-export function pageHead(title: string, description: string, path: string) {
+export function pageHead(
+  title: string,
+  description: string,
+  path: string,
+  options: { socialDescription?: string } = {},
+) {
   const canonicalUrl = `${SITE_URL}${path}`;
+  const socialDescription = options.socialDescription ?? description;
 
   return {
     meta: [
@@ -17,7 +23,7 @@ export function pageHead(title: string, description: string, path: string) {
       { name: "description", content: description },
 
       { property: "og:title", content: title },
-      { property: "og:description", content: SOCIAL_DESCRIPTION },
+      { property: "og:description", content: socialDescription },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl },
       { property: "og:site_name", content: "NailAdmits" },
@@ -32,7 +38,7 @@ export function pageHead(title: string, description: string, path: string) {
 
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
-      { name: "twitter:description", content: SOCIAL_DESCRIPTION },
+      { name: "twitter:description", content: socialDescription },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: canonicalUrl }],
