@@ -56,7 +56,7 @@ describe("route social metadata", () => {
     [
       "home",
       HomeRoute,
-      "Global MBA, MiM, and MiF admissions consulting with Ankur Bhatia. Application prep, interview coaching, free GMAT tests, and profile evaluation.",
+      "Admissions consulting for top global schools. Free diagnostic GMAT tests and quick profile evaluation.",
     ],
     [
       "about",
