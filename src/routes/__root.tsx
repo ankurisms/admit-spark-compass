@@ -70,7 +70,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NailAdmits | Global MBA, MiM & MiF Admissions Consulting" },
+      { title: "NailAdmits | Global Top Schools Consulting" },
       { name: "description", content: DEFAULT_DESCRIPTION },
       { name: "author", content: "NailAdmits" },
       { property: "og:title", content: "NailAdmits | Global MBA, MiM & MiF Admissions Consulting" },
@@ -78,6 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "NailAdmits | Global Top Schools Consulting" },
       { name: "twitter:description", content: SOCIAL_DESCRIPTION },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
