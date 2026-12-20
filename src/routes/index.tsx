@@ -16,8 +16,8 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () =>
     pageHead(
-      "NailAdmits | Global MBA, MiM & MiF Admissions Consulting",
-      "Global MBA, MiM, and MiF admissions consulting with Ankur Bhatia. Application prep, interview coaching, free GMAT tests, and profile evaluation.",
+      "NailAdmits | Global Top Schools Consulting",
+      "Admissions consulting for top global schools. Free diagnostic GMAT tests and quick profile evaluation.",
       "/",
     ),
 });
