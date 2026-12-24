@@ -102,25 +102,22 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-  <HeadContent />
+        <HeadContent />
 
-  {/* Google Analytics 4 */}
-  <script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id=G-SQBH11FE27"
-  />
+        {/* Google Analytics 4 */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQBH11FE27" />
 
-  <script
-    dangerouslySetInnerHTML={{
-      __html: `
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
         window.dataLayer = window.dataLayer || [];
         function gtag(){window.dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-SQBH11FE27');
       `,
-    }}
-  />
-</head>
+          }}
+        />
+      </head>
       <body>
         {children}
         <Scripts />
